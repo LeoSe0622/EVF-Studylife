@@ -60,7 +60,6 @@ nav {
   display: flex;
   gap: 20px;
   padding: 20px;
-  background-color: #1f4d3a;
 }
 .button {
   background-color: #1f4d3a;
