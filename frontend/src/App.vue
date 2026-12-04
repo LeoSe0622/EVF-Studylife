@@ -29,7 +29,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js'
       </nav>
     </div>
 
-    <img alt="Vue logo" class="logo" src="@/assets/MainLogo.svg" width="75" height="75" />
+    <img alt="Vue logo" class="logo" src="@/assets/MainLogo.svg" width="200" height="150" />
   </header>
 
   <RouterView />

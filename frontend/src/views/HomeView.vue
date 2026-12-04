@@ -1,50 +1,69 @@
 <script setup lang="ts">
 import Einkaufsliste from '@/components/Einkaufsliste.vue'
 import {RouterLink} from "vue-router";
-const schritte = [
-  { titel: 'Budget festlegen', text: 'Zu Monatsbeginn trägst du ein, wie viel Geld du einplanst.' },
-  { titel: 'Einkaufsliste schreiben', text: 'TODO' },
-]
+
 </script>
 
 <template>
-  <main>
-    <!-- Einstieg: Was ist das hier? -->
-    <section class="hero">
-      <h1>Willkommen bei EVF-Studylife</h1>
-      <p>EVF hilft dir alles zu Organisieren, von Einkauf für Vorrat bis zu deinen TODOS</p>
-      <RouterLink to="/Dashboard">Zum Dashboard</RouterLink>
-    </section>
 
-    <!-- Probleme: Betrifft mich das? -->
-    <section class="probleme">
-      <h2>Kommt dir das bekannt vor?</h2>
-      <ul>
-        <li>Reicht dein Geld nicht bis Monatsende?</li>
-        <li>Fällt es dir schwer, dein Budget einzuhalten?</li>
-        <li>Keine Ahnung, was in deinem Kühlschrank ist?</li>
-      </ul>
-    </section>
+  <div class="container py-4">
 
-    <!-- Ablauf: Wie benutze ich das? -->
-    <section class="ablauf">
-      <h2>So funktioniert's</h2>
-      <ol>
-        <li v-for="schritt in schritte" :key="schritt.titel">
-          <h3>{{ schritt.titel }}</h3>
-          <p>{{ schritt.text }}</p>
-        </li>
-      </ol>
-    </section>
+    <!-- Begrüßung in einem hellgrauen Kasten: p-4 p-md-5 = Innenabstand, am Desktop größer. rounded-3 = runde Ecken -->
+    <div class="bg-body-tertiary rounded-3 p-4 p-md-5 mb-5">
+      <h1 class="display-5 fw-bold">Willkommen bei <span class="text-success">EVF-Studylife</span></h1>
+      <p class="lead mb-4">EVF hilft dir alles zu Organisieren, von Einkauf für Vorrat bis zu deinen TODOS</p>
+      <!-- btn-lg = großer Button -->
+      <RouterLink to="/dashboard" class="btn btn-success btn-lg">Zum Dashboard</RouterLink>
+    </div>
 
-    <!-- Bereiche: Wo geht's weiter? -->
-    <section class="bereiche">
-      <h2>Deine Bereiche</h2>
-      <RouterLink to="/GList">Einkaufsliste</RouterLink>
-      <RouterLink to="/Stocklist">Vorratsliste</RouterLink>
-      <RouterLink to="/Fokus">Fokusmode</RouterLink>
-    </section>
-  </main>
+    <h2 class="mb-4">Kommt dir das bekannt vor?</h2>
+
+    <!-- row + col-md-4 = drei Spalten nebeneinander, auf dem Handy untereinander. g-4 = Abstand dazwischen -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <!-- border = Rahmen, h-100 = alle Kästen gleich hoch -->
+        <div class="border rounded-3 p-4 h-100">Reicht dein Geld nicht bis Monatsende?</div>
+      </div>
+      <div class="col-md-4">
+        <div class="border rounded-3 p-4 h-100">Fällt es dir schwer, dein Budget einzuhalten?</div>
+      </div>
+      <div class="col-md-4">
+        <div class="border rounded-3 p-4 h-100">Keine Ahnung, was in deinem Kühlschrank ist?</div>
+      </div>
+    </div>
+
+    <h2 class="mb-4">So funktioniert's</h2>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-6">
+        <!-- große grüne Zahl -->
+        <p class="display-6 fw-bold text-success mb-1">1</p>
+        <h3 class="h5">Budget festlegen</h3>
+        <p>Zu Monatsbeginn trägst du ein, wie viel Geld du einplanst.</p>
+      </div>
+      <div class="col-md-6">
+        <p class="display-6 fw-bold text-success mb-1">2</p>
+        <h3 class="h5">Einkaufsliste schreiben</h3>
+        <p>TODO</p>
+      </div>
+    </div>
+
+    <h2 class="mb-4">Deine Bereiche</h2>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <!-- w-100 = Button so breit wie die Spalte, py-3 = höher -->
+        <RouterLink to="/GList" class="btn btn-outline-success w-100 py-3">Einkaufsliste</RouterLink>
+      </div>
+      <div class="col-md-4">
+        <RouterLink to="/Stocklist" class="btn btn-outline-success w-100 py-3">Vorratsliste</RouterLink>
+      </div>
+      <div class="col-md-4">
+        <RouterLink to="/Fokus" class="btn btn-outline-success w-100 py-3">Fokusmode</RouterLink>
+      </div>
+    </div>
+
+  </div>
 </template>
 <style>
 body {

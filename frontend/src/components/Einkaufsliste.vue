@@ -67,34 +67,46 @@ function kostenAbziehen(): void {
 </script>
 
 <template>
+  <div class="container py-4" style="max-width: 600px">
+    <!-- card = Kasten mit Rahmen -->
+    <div class="card">
+      <div class="card-body">
 
-  <h2>Einkaufsliste</h2>
-  <input v-model="neuerArtikel" placeholder="Artikelname" />
-  <input v-model.number="menge" type="number" />
-  <button @click="addArtikel()">Hinzufügen</button>
-  <button @click="requestArtikel()">Liste Laden laden</button>
+        <h2 class="h4 mb-3">Einkaufsliste</h2>
 
-  <ul>
-    <li v-for="e in items" :key="e.id">
-      <input type="checkbox" :value="e.id" v-model="gekauft" /> <!-- in die const binden-->
-      <span>{{ e.menge }}× {{ e.artikel.name }}</span> <!-- span um zu sagen was durchgestrichen werden soll-->
+        <!-- input-group = Felder und Button in einer Zeile -->
+        <div class="input-group mb-2">
+          <input v-model="neuerArtikel" class="form-control" placeholder="Artikelname" />
+          <input v-model.number="menge" type="number" class="form-control" style="max-width: 80px" />
+          <button class="btn btn-success" @click="addArtikel()">Hinzufügen</button>
+        </div>
+        <button class="btn btn-outline-secondary mb-3" @click="requestArtikel()">Liste Laden laden</button>
 
-    </li>
-  </ul>
-  <!-- um einkauf abzuschließen-->
-  <button @click="einkaufAbschließen()">Einkauf abschließen</button>
+        <!-- list-group = Liste mit Linien zwischen den Einträgen -->
+        <ul class="list-group mb-3">
+          <li v-for="e in items" :key="e.id" class="list-group-item d-flex align-items-center gap-2">
+            <input type="checkbox" :value="e.id" v-model="gekauft" class="form-check-input mt-0" /> <!-- in die const binden-->
+            <span>{{ e.menge }}× {{ e.artikel.name }}</span> <!-- span um zu sagen was durchgestrichen werden soll-->
+          </li>
+        </ul>
 
+        <!-- um einkauf abzuschließen-->
+        <!-- w-100 = Button über die ganze Breite -->
+        <button class="btn btn-primary w-100" @click="einkaufAbschließen()">Einkauf abschließen</button>
 
-  <!-- erscheint erst nach dem Abschließen -->
-  <div v-if="zeigeKosten">
-    <p>Was hat der Einkauf gekostet?</p>
-    <input v-model.number="kosten" type="number" />
-    <button @click="kostenAbziehen()">Abziehen</button>
+        <!-- erscheint erst nach dem Abschließen -->
+        <div v-if="zeigeKosten" class="mt-4">
+          <p class="mb-2">Was hat der Einkauf gekostet?</p>
+          <div class="input-group">
+            <input v-model.number="kosten" type="number" class="form-control" />
+            <button class="btn btn-warning" @click="kostenAbziehen()">Abziehen</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
   </div>
-
-
 </template>
-
 <style>
 /* für alle input elemente die in span stehen*/
 input:checked + span {

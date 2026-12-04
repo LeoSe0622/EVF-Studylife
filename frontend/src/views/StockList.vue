@@ -44,12 +44,15 @@ function rezeptVorschlagen(): void {
 </script>
 
 <template>
-  <div class="page">
+  <!-- data-bs-theme="dark" = Bootstrap-Elemente im dunklen Design -->
+  <div class="page" data-bs-theme="dark">
     <h1>Vorratsliste</h1>
 
-    <button @click="requestArtikel()">Liste laden</button>
+    <!-- btn btn-success = grüner Button, mb-3 = Abstand nach unten -->
+    <button class="btn btn-success mb-3" @click="requestArtikel()">Liste laden</button>
 
-    <table class="stock-table">
+    <!-- table-striped = jede zweite Zeile etwas heller -->
+    <table class="stock-table table table-striped">
       <thead>
       <tr>
         <th>Artikel</th><th>Menge</th>
@@ -63,23 +66,25 @@ function rezeptVorschlagen(): void {
       </tbody>
     </table>
 
-  <div class="rezept-bereich">
-  <h2>Rezeptvorschlag</h2>
+    <div class="rezept-bereich">
+      <h2>Rezeptvorschlag</h2>
 
-  <input
-    v-model="wunsch"
-    type="text"
-    maxlength="200"
-    placeholder="Wunsch (optional), z. B. vegetarisch, unter 30 Minuten"
-  />
+      <!-- form-control = Bootstrap-Eingabefeld -->
+      <input
+        class="form-control"
+        v-model="wunsch"
+        type="text"
+        maxlength="200"
+        placeholder="Wunsch (optional), z. B. vegetarisch, unter 30 Minuten"
+      />
 
-  <button @click="rezeptVorschlagen()" :disabled="laedt">
-    {{ laedt ? 'Rezept wird erstellt…' : 'Rezept vorschlagen' }}
-  </button>
+      <button class="btn btn-success" @click="rezeptVorschlagen()" :disabled="laedt">
+        {{ laedt ? 'Rezept wird erstellt…' : 'Rezept vorschlagen' }}
+      </button>
 
-  <p v-if="fehler" class="fehler">{{ fehler }}</p>
-  <div v-if="rezept" class="rezept-text">{{ rezept }}</div>
-</div>
+      <p v-if="fehler" class="fehler">{{ fehler }}</p>
+      <div v-if="rezept" class="rezept-text">{{ rezept }}</div>
+    </div>
   </div>
 </template>
 
