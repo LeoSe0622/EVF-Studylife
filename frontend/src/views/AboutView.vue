@@ -52,74 +52,32 @@ onMounted(requestBudget)
 </script>
 
 <template>
-  <h1>Dashboard</h1>
-  <div class="budget">
-    <div>Budget</div>
-    <div class="bugetBox">{{ budget.toFixed(2) }}</div>
-  </div>
+  <div class="container py-4">
 
-  <div class="budgetForm">
-    <input
-      v-model="input"
-      type="text"
-      inputmode="decimal"
-      placeholder="Neues Budget"
-      @keyup.enter="saveBudget"
-    />
-    <button @click="saveBudget">Speichern</button>
-    <p v-if="error" class="error">{{ error }}</p>
+    <h1>Dashboard</h1>
+
+    <!-- text-end = rechtsbündig, fs-1 = große Schrift -->
+    <div class="text-end fs-1 mt-5">
+      <div>Budget</div>
+      <div class="d-inline-block border rounded-3 px-3">{{ budget.toFixed(2) }}</div>
+    </div>
+
+    <!-- justify-content-end = Feld und Button rechts -->
+    <div class="d-flex justify-content-end gap-2 mt-3">
+      <!-- size="15" = Feld ist etwa 15 Zeichen breit -->
+      <input
+        v-model="input"
+        class="form-control w-auto"
+        size="15"
+        type="text"
+        inputmode="decimal"
+        placeholder="Neues Budget"
+        @keyup.enter="saveBudget"
+      />
+      <button class="btn btn-success" @click="saveBudget">Speichern</button>
+    </div>
+
+    <p v-if="error" class="text-danger text-end mt-2">{{ error }}</p>
+
   </div>
 </template>
-
-<style>
-
-.page {
-  background-color: #121212;
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  padding: 20px;
-  box-sizing: border-box;
-}
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-h1 {
-  font-size: 3em;
-  margin: 0;
-}
-.budget {
-  text-align: right;
-  margin-top: 40px;
-  font-size: 40px;
-}
-.bugetBox{
-  display: inline-block;
-  border: 1px solid;
-  border-radius: 10px;
-  padding: 4px 10px;
-  margin-top: 4px;
-}
-.budgetForm {
-  text-align: right;
-  margin-top: 16px;
-}
-.budgetForm input {
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid;
-  margin-right: 8px;
-}
-.budgetForm button {
-  padding: 6px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.error {
-  color: #ff6b6b;
-  margin-top: 8px;
-}
-
-</style>

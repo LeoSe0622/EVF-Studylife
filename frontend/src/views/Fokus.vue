@@ -101,159 +101,44 @@ onUnmounted(() => clearInterval(interval))
 </script>
 
 <template>
-  <div class="page">
-    <!-- linke Seite: To-Do-Liste -->
-    <div class="todos">
+  <!-- d-md-flex = ab Tablet-Breite nebeneinander, gap-5 = Abstand dazwischen -->
+  <div class="container py-4 d-md-flex gap-5">
+
+    <!-- linke Seite: To-Do-Liste, flex-grow-1 = nimmt den restlichen Platz -->
+    <div class="flex-grow-1">
       <h1>To-Dos</h1>
 
-      <div class="eingabe">
-        <input v-model="neuesTodo" placeholder="Neue Aufgabe" @keyup.enter="addTodo()" />
-        <button class="start-btn" @click="addTodo()">Hinzufügen</button>
+      <div class="d-flex gap-2 mb-3">
+        <input v-model="neuesTodo" class="form-control" placeholder="Neue Aufgabe" @keyup.enter="addTodo()" />
+        <button class="btn btn-success" @click="addTodo()">Hinzufügen</button>
       </div>
 
-      <ul class="todo-list">
-        <li v-for="t in todos" :key="t.id" class="todo-item">
-          <!-- Kreis zum Abhaken, gefüllt wenn erledigt -->
-          <span class="check" :class="{ checked: t.erledigt }" @click="abhaken(t.id)"></span>
-          <span class="todo-text" :class="{ done: t.erledigt }">{{ t.text }}</span>
-          <button class="loeschen" @click="todoLoeschen(t.id)">✕</button>
+      <!-- list-group = Liste mit Linien zwischen den Einträgen -->
+      <ul class="list-group">
+        <li v-for="t in todos" :key="t.id" class="list-group-item d-flex align-items-center gap-3">
+          <!-- runder Haken zum Abhaken -->
+          <input type="checkbox" class="form-check-input rounded-circle mt-0" :checked="t.erledigt" @click="abhaken(t.id)" />
+          <!-- erledigte Einträge durchgestrichen und blasser -->
+          <span class="flex-grow-1" :class="{ 'text-decoration-line-through opacity-50': t.erledigt }">{{ t.text }}</span>
+          <!-- btn-close = kleines X zum Löschen -->
+          <button class="btn-close" @click="todoLoeschen(t.id)"></button>
         </li>
       </ul>
     </div>
 
     <!-- rechte Seite: Timer -->
-    <div class="timer-area">
-      <div class="timer-circle">
-        <span class="timer-label">Timer</span>
-        <span class="timer-time">{{ display }}</span>
+    <div class="d-flex flex-column align-items-center gap-3 mt-5">
+      <!-- rounded-circle = Kreis -->
+      <div class="rounded-circle border border-4 d-flex flex-column align-items-center justify-content-center" style="width: 220px; height: 220px">
+        <span class="text-secondary">Timer</span>
+        <span class="display-5 fw-bold">{{ display }}</span>
       </div>
 
-      <div class="buttons">
-        <button class="start-btn" @click="toggle()">
-          {{ running ? 'Pause' : 'Start' }}
-        </button>
-        <button class="start-btn" @click="reset()">Reset</button>
+      <div class="d-flex gap-2">
+        <button class="btn btn-success" @click="toggle()">{{ running ? 'Pause' : 'Start' }}</button>
+        <button class="btn btn-secondary" @click="reset()">Reset</button>
       </div>
     </div>
+
   </div>
 </template>
-
-<style scoped>
-.page {
-  background-color: #121212;
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  padding: 20px;
-  box-sizing: border-box;
-  display: flex;
-  gap: 40px;
-}
-
-/* ----- To-Dos ----- */
-.todos {
-  flex: 1;
-}
-h1 {
-  font-size: 3em;
-  margin: 0 0 30px 0;
-}
-.eingabe {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-.eingabe input {
-  background-color: #1e1e1e;
-  color: #ffffff;
-  border: 1px solid #555555;
-  border-radius: 20px;
-  padding: 10px 16px;
-  font-size: 1em;
-}
-.todo-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.todo-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 0;
-  border-bottom: 1px solid #2a2a2a;
-}
-.check {
-  width: 18px;
-  height: 18px;
-  border: 2px solid #555555;
-  border-radius: 50%;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-.check.checked {
-  background-color: #555555;
-}
-.todo-text {
-  flex: 1;
-}
-/* erledigte Einträge durchstreichen */
-.todo-text.done {
-  text-decoration: line-through;
-  opacity: 0.5;
-}
-.loeschen {
-  background: none;
-  border: none;
-  color: #555555;
-  cursor: pointer;
-  font-size: 1em;
-}
-.loeschen:hover {
-  color: #ffffff;
-}
-
-/* ----- Timer ----- */
-.timer-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  margin-top: 80px;
-}
-.timer-circle {
-  width: 220px;
-  height: 220px;
-  border: 4px solid #555555;
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.timer-label {
-  color: #aaaaaa;
-  font-size: 1.1em;
-}
-.timer-time {
-  font-size: 2.8em;
-  font-weight: bold;
-  margin-top: 6px;
-}
-.buttons {
-  display: flex;
-  gap: 10px;
-}
-.start-btn {
-  background-color: #2a2a2a;
-  color: #ffffff;
-  border: 1px solid #555555;
-  border-radius: 20px;
-  padding: 10px 36px;
-  font-size: 1em;
-  cursor: pointer;
-}
-.start-btn:hover {
-  background-color: #3a3a3a;
-}
-</style>
