@@ -10,7 +10,6 @@ type Todo = {
 
 type Timer = {
   id: number
-  name: string
   minuten: number
 }
 
