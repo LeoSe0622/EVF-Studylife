@@ -56,28 +56,33 @@ onMounted(requestBudget)
 
     <h1>Dashboard</h1>
 
-    <!-- text-end = rechtsbündig, fs-1 = große Schrift -->
-    <div class="text-end fs-1 mt-5">
-      <div>Budget</div>
-      <div class="d-inline-block border rounded-3 px-3">{{ budget.toFixed(2) }}</div>
+    <!-- text-start = linksbündig -->
+    <div class="text-start mt-5">
+      <!-- fs-2 = größere Überschrift für "Budget" -->
+      <div class="fs-2">Budget</div>
+      <!-- display-3 = sehr große Zahl, fw-bold = fett, px-4 py-2 = mehr Innenabstand -->
+      <div class="d-inline-block border rounded-3 px-3 py-1 display-5 fw-semibold">
+        {{ budget.toFixed(2) }}
+      </div>
     </div>
 
-    <!-- justify-content-end = Feld und Button rechts -->
-    <div class="d-flex justify-content-end gap-2 mt-3">
-      <!-- size="15" = Feld ist etwa 15 Zeichen breit -->
+    <!-- justify-content-start = Feld und Button links -->
+    <div class="d-flex justify-content-start gap-2 mt-3">
+      <!-- form-control-lg / btn-lg = passend zur größeren Anzeige -->
       <input
         v-model="input"
-        class="form-control w-auto"
+        class="form-control form-control-lg w-auto"
         size="15"
         type="text"
         inputmode="decimal"
         placeholder="Neues Budget"
         @keyup.enter="saveBudget"
       />
-      <button class="btn btn-success" @click="saveBudget">Speichern</button>
+      <button class="btn btn-success btn-lg" @click="saveBudget">Speichern</button>
     </div>
 
-    <p v-if="error" class="text-danger text-end mt-2">{{ error }}</p>
+    <p v-if="error" class="text-danger text-start mt-2">{{ error }}</p>
 
   </div>
 </template>
+//
