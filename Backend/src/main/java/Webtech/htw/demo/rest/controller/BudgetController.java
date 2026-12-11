@@ -4,6 +4,7 @@ import Webtech.htw.demo.buisness.service.BudgetEService;
 import Webtech.htw.demo.persistence.entity.Budget;
 import Webtech.htw.demo.rest.model.BudgetDto;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -16,7 +17,7 @@ public class BudgetController {
     @Autowired
     BudgetEService service;
 
-    Logger L;
+    Logger L = LoggerFactory.getLogger(BudgetController.class);;
 
     // GET /api/budget -> aktuelles Budget
     @GetMapping("/api/budget")

@@ -16,6 +16,7 @@ public class ArtikelEService {
     ArtikelERepo repo;
 
     public ArtikelE save(ArtikelE artikel){
+       // ArtikelDTO -> ArtikelE
         return repo.save(artikel);
     }
 

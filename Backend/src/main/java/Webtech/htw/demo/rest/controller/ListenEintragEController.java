@@ -4,6 +4,7 @@ import Webtech.htw.demo.buisness.service.ListenEintragEService;
 import Webtech.htw.demo.persistence.entity.ListenEintragE;
 import Webtech.htw.demo.rest.model.EintragDTO;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,7 +16,7 @@ public class ListenEintragEController {
     @Autowired
     ListenEintragEService service;
 
-    Logger L;
+    Logger L = LoggerFactory.getLogger(ListenEintragEController.class);;
 
     @GetMapping("/einkaufsliste")
     public List<ListenEintragE> getEinkaufsliste() {

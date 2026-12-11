@@ -4,6 +4,7 @@ import Webtech.htw.demo.buisness.service.GeminiService;
 import Webtech.htw.demo.buisness.service.ListenEintragEService;
 import Webtech.htw.demo.persistence.entity.ListenEintragE;
 import Webtech.htw.demo.rest.model.RezeptDTO;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.slf4j.Logger;
@@ -22,7 +23,7 @@ public class AiController {
     @Autowired
     GeminiService geminiService;
 
-    Logger L;
+    Logger L = LoggerFactory.getLogger(AiController.class);;
 
     @PostMapping("/api/rezeptvorschlag")
     public ResponseEntity<RezeptDTO> rezeptVorschlagen(@RequestBody RezeptDTO request) {

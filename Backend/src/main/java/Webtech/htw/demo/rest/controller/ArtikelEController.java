@@ -3,6 +3,7 @@ package Webtech.htw.demo.rest.controller;
 import Webtech.htw.demo.buisness.service.ArtikelEService;
 import Webtech.htw.demo.persistence.entity.ArtikelE;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,7 +14,7 @@ public class ArtikelEController {
     @Autowired
     ArtikelEService service;
 
-    Logger L;
+    Logger L = LoggerFactory.getLogger(ArtikelEController.class);;
 
     @PostMapping("/ArtikelE")
     public ArtikelE createArtikel(@RequestBody ArtikelE artikel){

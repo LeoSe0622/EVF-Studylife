@@ -6,6 +6,7 @@ import Webtech.htw.demo.persistence.entity.TimerE;
 import Webtech.htw.demo.rest.model.FokusDTO;
 import Webtech.htw.demo.rest.model.TimerDTO;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,7 +18,7 @@ public class FokusController {
     @Autowired
     FokusEService service;
 
-    Logger L;
+    Logger L = LoggerFactory.getLogger(FokusController.class);;
 
     // GET /fokus/todos -> alle To-Dos
     @GetMapping("/fokus/todos")
