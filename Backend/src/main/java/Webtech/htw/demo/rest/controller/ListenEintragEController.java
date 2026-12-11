@@ -38,4 +38,9 @@ public class ListenEintragEController {
     public void einkaufAbschliessen(@RequestBody List<Long> ids) {
         service.abschließen(ids);
     }
+
+    @DeleteMapping("/eintrag/{id}")
+    public void loeschen(@PathVariable Long id){
+        service.löschen(id);
+    }
 }

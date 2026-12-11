@@ -16,6 +16,21 @@ import {RouterLink} from "vue-router";
       <RouterLink to="/dashboard" class="btn btn-success btn-lg">Zum Dashboard</RouterLink>
     </div>
 
+    <h2 class="mb-4">Deine Bereiche</h2>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <!-- w-100 = Button so breit wie die Spalte, py-3 = höher -->
+        <RouterLink to="/GList" class="btn btn-outline-success w-100 py-3">Einkaufsliste</RouterLink>
+      </div>
+      <div class="col-md-4">
+        <RouterLink to="/Stocklist" class="btn btn-outline-success w-100 py-3">Vorratsliste</RouterLink>
+      </div>
+      <div class="col-md-4">
+        <RouterLink to="/Fokus" class="btn btn-outline-success w-100 py-3">Fokusmode</RouterLink>
+      </div>
+    </div>
+
     <h2 class="mb-4">Kommt dir das bekannt vor?</h2>
 
     <!-- row + col-md-4 = drei Spalten nebeneinander, auf dem Handy untereinander. g-4 = Abstand dazwischen -->
@@ -45,21 +60,6 @@ import {RouterLink} from "vue-router";
         <p class="display-6 fw-bold text-success mb-1">2</p>
         <h3 class="h5">Einkaufsliste schreiben</h3>
         <p>TODO</p>
-      </div>
-    </div>
-
-    <h2 class="mb-4">Deine Bereiche</h2>
-
-    <div class="row g-3">
-      <div class="col-md-4">
-        <!-- w-100 = Button so breit wie die Spalte, py-3 = höher -->
-        <RouterLink to="/GList" class="btn btn-outline-success w-100 py-3">Einkaufsliste</RouterLink>
-      </div>
-      <div class="col-md-4">
-        <RouterLink to="/Stocklist" class="btn btn-outline-success w-100 py-3">Vorratsliste</RouterLink>
-      </div>
-      <div class="col-md-4">
-        <RouterLink to="/Fokus" class="btn btn-outline-success w-100 py-3">Fokusmode</RouterLink>
       </div>
     </div>
 

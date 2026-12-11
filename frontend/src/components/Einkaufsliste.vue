@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import axios from 'axios'
 
 type Eintrag = {
@@ -63,7 +63,10 @@ function kostenAbziehen(): void {
     })
     .catch((error) => console.log(error))
 }
-
+// Liste automatisch laden, sobald die Komponente angezeigt wird
+onMounted(() => {
+  requestArtikel()
+})
 </script>
 
 <template>

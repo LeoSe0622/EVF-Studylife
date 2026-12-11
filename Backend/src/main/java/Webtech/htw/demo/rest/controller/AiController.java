@@ -3,7 +3,6 @@ package Webtech.htw.demo.rest.controller;
 import Webtech.htw.demo.buisness.service.GeminiService;
 import Webtech.htw.demo.buisness.service.ListenEintragEService;
 import Webtech.htw.demo.persistence.entity.ListenEintragE;
-import Webtech.htw.demo.rest.model.RAntwort;
 import Webtech.htw.demo.rest.model.RezeptDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

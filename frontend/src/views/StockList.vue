@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { ref } from 'vue'
+import { ref,onMounted } from 'vue'
 import axios from 'axios'
 
 type Eintrag = {
@@ -41,6 +41,21 @@ function rezeptVorschlagen(): void {
     })
     .finally(() => (laedt.value = false))
 }
+
+
+// Eintrag löschen und danach die Liste neu laden
+function eintragLoeschen(id: number): void {
+  axios
+    .delete(`${baseUrl}/eintrag/${id}`)
+    .then(() => requestArtikel())
+    .catch((error) => console.log(error))
+}
+
+// Liste automatisch laden, sobald die Komponente angezeigt wird
+onMounted(() => {
+  requestArtikel()
+})
+
 </script>
 
 <template>
@@ -55,13 +70,16 @@ function rezeptVorschlagen(): void {
     <table class="stock-table table table-striped">
       <thead>
       <tr>
-        <th>Artikel</th><th>Menge</th>
+        <th>Artikel</th><th>Menge</th><th></th>
       </tr>
       </thead>
       <tbody>
       <tr v-for="e in items" :key="e.id">
         <td>{{ e.artikel.name }}</td>
         <td>{{ e.menge }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" @click="eintragLoeschen(e.id)">Löschen</button>
+        </td>
       </tr>
       </tbody>
     </table>

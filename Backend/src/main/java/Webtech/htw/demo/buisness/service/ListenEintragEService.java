@@ -44,4 +44,9 @@ public class ListenEintragEService {
             abhaken(id);
         }
     }
+
+    //einträge jetzt auch löschen können
+    public void löschen(long eintragId){
+        repo.deleteById(eintragId);
+    }
 }
