@@ -13,22 +13,24 @@ public class ArtikelEController {
     @Autowired
     ArtikelEService service;
 
-    Logger logger;
+    Logger L;
 
     @PostMapping("/ArtikelE")
     public ArtikelE createArtikel(@RequestBody ArtikelE artikel){
-        logger.info("Es wird ein Artikel" + artikel.getName() + " erstellt");
+        L.info("Es wird ein Artikel" + artikel.getName() + " erstellt");
 
         return service.save(artikel);
     }
 
     @GetMapping("/artikel/{id}")
     public ArtikelE getArtikelE(@PathVariable String id){
+        L.info("Es wird ein Artikel mit der id:" +id  + "geholt");
         Long artikelId = Long.parseLong(id);
         return service.get(artikelId);
     }
     @GetMapping("/artikel")
     public List<ArtikelE> getAllArtikelE(){
+        L.info("es werden alle Artikel geholt");
         return service.getAll();
     }
 }

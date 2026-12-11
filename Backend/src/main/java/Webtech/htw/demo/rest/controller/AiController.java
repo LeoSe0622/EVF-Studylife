@@ -6,6 +6,7 @@ import Webtech.htw.demo.persistence.entity.ListenEintragE;
 import Webtech.htw.demo.rest.model.RezeptDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.slf4j.Logger;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,9 +22,11 @@ public class AiController {
     @Autowired
     GeminiService geminiService;
 
+    Logger L;
+
     @PostMapping("/api/rezeptvorschlag")
     public ResponseEntity<RezeptDTO> rezeptVorschlagen(@RequestBody RezeptDTO request) {
-
+        L.info("Es wird ein rezept erstellt mit der request"+ request);
         // 1. Vorräte aus der Datenbank holen
         List<ListenEintragE> vorraete = listenService.getListe("STOCK");
 
@@ -70,6 +73,7 @@ public class AiController {
 
             return ResponseEntity.ok(new RezeptDTO(antwort));
         } catch (Exception e) {
+            L.error("Api nicht erreichbar");
             // Fehler in der Konsole ausgeben, z. B. 503 "overloaded" oder 429 "zu viele Anfragen"
             System.out.println("Fehler bei Gemini: " + e.getMessage());
 

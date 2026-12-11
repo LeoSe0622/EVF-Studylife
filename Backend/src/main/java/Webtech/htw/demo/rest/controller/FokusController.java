@@ -5,6 +5,7 @@ import Webtech.htw.demo.persistence.entity.Fokus;
 import Webtech.htw.demo.persistence.entity.TimerE;
 import Webtech.htw.demo.rest.model.FokusDTO;
 import Webtech.htw.demo.rest.model.TimerDTO;
+import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,45 +17,54 @@ public class FokusController {
     @Autowired
     FokusEService service;
 
+    Logger L;
+
     // GET /fokus/todos -> alle To-Dos
     @GetMapping("/fokus/todos")
     public List<Fokus> getTodos() {
+        L.info("alle todos werden geholt");
         return service.getAllTodos();
     }
 
     // POST /fokus/todos  Body: { "text": "Mathe Blatt 3" } -> neuer Eintrag
     @PostMapping("/fokus/todos")
     public Fokus todoHinzufuegen(@RequestBody FokusDTO dto) {
+        L.info("todos werden hinzugefügt");
         return service.todoHinzufuegen(dto.getText());
     }
 
     // PUT /fokus/todos/{id}/abhaken -> erledigt umschalten
     @PutMapping("/fokus/todos/{id}/abhaken")
     public Fokus todoAbhaken(@PathVariable Long id) {
+        L.info("todos werden abgehackt");
         return service.todoAbhaken(id);
     }
 
     // DELETE /fokus/todos/{id} -> Eintrag löschen
     @DeleteMapping("/fokus/todos/{id}")
     public void todoLoeschen(@PathVariable Long id) {
+        L.info("Todo wird gelöscht");
         service.todoLoeschen(id);
     }
 
     // GET /fokus/timer -> alle Timer
     @GetMapping("/fokus/timer")
     public List<TimerE> getTimer() {
+        L.info("Todos werden geholt");
         return service.getAllTimer();
     }
 
     // POST /fokus/timer  Body: { "name": "Lernen", "minuten": 25 } -> neuer Timer
     @PostMapping("/fokus/timer")
     public TimerE timerHinzufuegen(@RequestBody TimerDTO dto) {
+        L.info("Ein Timer wird hinzugefügt");
         return service.timerHinzufuegen(dto.getName(), dto.getMinuten());
     }
 
     // DELETE /fokus/timer/{id} -> Timer löschen
     @DeleteMapping("/fokus/timer/{id}")
     public void timerLoeschen(@PathVariable Long id) {
+        L.info("Timer wird gelöscht");
         service.timerLoeschen(id);
     }
 }
