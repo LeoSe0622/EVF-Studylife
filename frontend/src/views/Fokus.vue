@@ -8,6 +8,12 @@ type Todo = {
   erledigt: boolean
 }
 
+type Timer = {
+  id: number
+  name: string
+  minuten: number
+}
+
 const baseUrl = import.meta.env.VITE_APP_BACKEND_BASE_URL
 
 // =====================================================
@@ -53,10 +59,10 @@ function todoLoeschen(id: number): void {
 }
 
 // =====================================================
-// Timer (fest auf 25 Minuten)
+// Timer (Dauer einstellbar)
 // =====================================================
-const startSekunden = 25 * 60
-const seconds = ref(startSekunden)
+const startSekunden = ref(25 * 60) // jetzt ref, damit änderbar
+const seconds = ref(startSekunden.value)
 const running = ref(false)
 let interval: number | undefined
 
@@ -86,15 +92,61 @@ function toggle(): void {
   }
 }
 
-// Timer anhalten und wieder auf 25:00 setzen
+// Timer anhalten und wieder auf die gewählte Dauer setzen
 function reset(): void {
   clearInterval(interval)
   running.value = false
-  seconds.value = startSekunden
+  seconds.value = startSekunden.value
 }
 
-// beim Öffnen der Seite die To-Dos laden
-onMounted(() => requestTodos())
+// =====================================================
+// Gespeicherte Timer (Backend)
+// =====================================================
+const timerListe = ref<Timer[]>([])
+const neuerName = ref('')
+const neueMinuten = ref<number | null>(null)
+
+// alle Timer vom Backend holen
+function requestTimer(): void {
+  axios
+    .get<Timer[]>(`${baseUrl}/fokus/timer`)
+    .then((response) => (timerListe.value = response.data))
+    .catch((error) => console.log(error))
+}
+
+// Timer auswählen -> Dauer übernehmen und zurücksetzen
+function timerWaehlen(t: Timer): void {
+  if (running.value) return
+  startSekunden.value = t.minuten * 60
+  reset()
+}
+
+// neuen Timer speichern und Liste neu laden
+function timerHinzufuegen(): void {
+  if (neuerName.value.trim() === '' || !neueMinuten.value || neueMinuten.value <= 0) return
+  axios
+    .post(`${baseUrl}/fokus/timer`, { name: neuerName.value, minuten: neueMinuten.value })
+    .then(() => {
+      neuerName.value = ''
+      neueMinuten.value = null
+      requestTimer()
+    })
+    .catch((error) => console.log(error))
+}
+
+// Timer löschen und Liste neu laden
+function timerLoeschen(id: number): void {
+  axios
+    .delete(`${baseUrl}/fokus/timer/${id}`)
+    .then(() => requestTimer())
+    .catch((error) => console.log(error))
+}
+
+// beim Öffnen der Seite die To-Dos und Timer laden
+onMounted(() => {
+  requestTodos()
+  requestTimer()
+})
 
 // beim Verlassen der Seite den Timer stoppen
 onUnmounted(() => clearInterval(interval))
@@ -137,6 +189,28 @@ onUnmounted(() => clearInterval(interval))
       <div class="d-flex gap-2">
         <button class="btn btn-success" @click="toggle()">{{ running ? 'Pause' : 'Start' }}</button>
         <button class="btn btn-secondary" @click="reset()">Reset</button>
+      </div>
+
+      <!-- gespeicherte Timer zum Auswählen -->
+      <div class="d-flex flex-wrap justify-content-center gap-2" style="max-width: 260px">
+        <div v-for="t in timerListe" :key="t.id" class="btn-group btn-group-sm">
+          <button
+            class="btn"
+            :class="startSekunden === t.minuten * 60 ? 'btn-success' : 'btn-outline-success'"
+            :disabled="running"
+            @click="timerWaehlen(t)"
+          >
+            {{ t.name }} {{ t.minuten }}
+          </button>
+          <button class="btn btn-outline-secondary" :disabled="running" @click="timerLoeschen(t.id)">×</button>
+        </div>
+      </div>
+
+      <!-- neuen Timer anlegen -->
+      <div class="d-flex gap-2" style="max-width: 260px">
+        <input v-model="neuerName" class="form-control form-control-sm" placeholder="Name" />
+        <input v-model.number="neueMinuten" type="number" min="1" class="form-control form-control-sm" placeholder="Min" style="width: 70px" />
+        <button class="btn btn-sm btn-success" @click="timerHinzufuegen()">+</button>
       </div>
     </div>
 
