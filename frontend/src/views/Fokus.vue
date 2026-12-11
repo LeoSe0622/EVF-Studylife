@@ -103,7 +103,6 @@ function reset(): void {
 // Gespeicherte Timer (Backend)
 // =====================================================
 const timerListe = ref<Timer[]>([])
-const neuerName = ref('')
 const neueMinuten = ref<number | null>(null)
 
 // alle Timer vom Backend holen
@@ -123,11 +122,10 @@ function timerWaehlen(t: Timer): void {
 
 // neuen Timer speichern und Liste neu laden
 function timerHinzufuegen(): void {
-  if (neuerName.value.trim() === '' || !neueMinuten.value || neueMinuten.value <= 0) return
+  if (!neueMinuten.value || neueMinuten.value <= 0) return
   axios
-    .post(`${baseUrl}/fokus/timer`, { name: neuerName.value, minuten: neueMinuten.value })
+    .post(`${baseUrl}/fokus/timer`, { minuten: neueMinuten.value })
     .then(() => {
-      neuerName.value = ''
       neueMinuten.value = null
       requestTimer()
     })
@@ -200,7 +198,7 @@ onUnmounted(() => clearInterval(interval))
             :disabled="running"
             @click="timerWaehlen(t)"
           >
-            {{ t.name }} {{ t.minuten }}
+            {{ t.minuten }} Min
           </button>
           <button class="btn btn-outline-secondary" :disabled="running" @click="timerLoeschen(t.id)">×</button>
         </div>
@@ -208,8 +206,7 @@ onUnmounted(() => clearInterval(interval))
 
       <!-- neuen Timer anlegen -->
       <div class="d-flex gap-2" style="max-width: 260px">
-        <input v-model="neuerName" class="form-control form-control-sm" placeholder="Name" />
-        <input v-model.number="neueMinuten" type="number" min="1" class="form-control form-control-sm" placeholder="Min" style="width: 70px" />
+        <input v-model.number="neueMinuten" type="number" min="1" class="form-control form-control-sm" placeholder="Minuten" style="width: 100px" @keyup.enter="timerHinzufuegen()" />
         <button class="btn btn-sm btn-success" @click="timerHinzufuegen()">+</button>
       </div>
     </div>
