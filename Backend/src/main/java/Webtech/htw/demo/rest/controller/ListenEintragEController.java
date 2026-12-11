@@ -43,4 +43,15 @@ public class ListenEintragEController {
     public void loeschen(@PathVariable Long id){
         service.löschen(id);
     }
+
+    @GetMapping("/favoriten")
+    public List<ListenEintragE> getFavoriten() {
+        return service.getListe("FAVORIT");
+    }
+
+    @PostMapping("/favoriten")
+    public ListenEintragE favoritHinzufuegen(@RequestBody EintragDTO dto) {
+        return service.favoritHinzufuegen(dto.getName(), dto.getMenge());
+    }
+
 }

@@ -20,6 +20,10 @@ const gekauft = ref<number[]>([])   // IDs der abgehakten Einträge
 const zeigeKosten = ref(false)   // Kosten-Eingabe sichtbar?
 const kosten = ref(0)            // eingegebener Betrag
 
+//liste für favoriten
+const favoriten = ref<Eintrag[]>([])
+
+
 function requestArtikel(): void {
   axios
     .get<Eintrag[]>(`${baseUrl}/einkaufsliste`)
@@ -63,10 +67,46 @@ function kostenAbziehen(): void {
     })
     .catch((error) => console.log(error))
 }
+
+
+// Favoriten vom Backend holen
+function requestFavoriten(): void {
+  axios
+    .get<Eintrag[]>(`${baseUrl}/favoriten`)
+    .then((response) => (favoriten.value = response.data))
+    .catch((error) => console.log(error))
+}
+
+// Artikel als Favorit speichern
+function alsFavorit(name: string, menge: number): void {
+  axios
+    .post(`${baseUrl}/favoriten`, { name: name, menge: menge })
+    .then(() => requestFavoriten())
+    .catch((error) => console.log(error))
+}
+
+// Favorit auf die Einkaufsliste setzen
+function favoritEinfuegen(name: string, menge: number): void {
+  axios
+    .post(`${baseUrl}/einkaufsliste`, { name: name, menge: menge })
+    .then(() => requestArtikel())
+    .catch((error) => console.log(error))
+}
+
+// Favorit löschen
+function favoritLoeschen(id: number): void {
+  axios
+    .delete(`${baseUrl}/eintrag/${id}`)
+    .then(() => requestFavoriten())
+    .catch((error) => console.log(error))
+}
+
 // Liste automatisch laden, sobald die Komponente angezeigt wird
 onMounted(() => {
   requestArtikel()
+  requestFavoriten()
 })
+
 </script>
 
 <template>
@@ -90,8 +130,10 @@ onMounted(() => {
           <li v-for="e in items" :key="e.id" class="list-group-item d-flex align-items-center gap-2">
             <input type="checkbox" :value="e.id" v-model="gekauft" class="form-check-input mt-0" /> <!-- in die const binden-->
             <span>{{ e.menge }}× {{ e.artikel.name }}</span> <!-- span um zu sagen was durchgestrichen werden soll-->
+            <button class="btn btn-sm btn-warning" @click="alsFavorit(e.artikel.name, e.menge)">★</button>
           </li>
         </ul>
+
 
         <!-- um einkauf abzuschließen-->
         <!-- w-100 = Button über die ganze Breite -->
@@ -107,6 +149,17 @@ onMounted(() => {
         </div>
 
       </div>
+    </div>
+
+    <!-- Favoriten: Klick auf den Kasten = Artikel kommt auf die Einkaufsliste -->
+    <h3 class="h6">Favoriten</h3>
+    <div class="mb-3">
+  <span v-for="f in favoriten" :key="f.id" class="me-2">
+    <button class="btn btn-outline-primary" @click="favoritEinfuegen(f.artikel.name, f.menge)">
+      {{ f.menge }}× {{ f.artikel.name }}
+    </button>
+    <button class="btn btn-sm btn-outline-danger" @click="favoritLoeschen(f.id)">×</button>
+  </span>
     </div>
   </div>
 </template>

@@ -49,4 +49,11 @@ public class ListenEintragEService {
     public void löschen(long eintragId){
         repo.deleteById(eintragId);
     }
+
+    // Artikel als Favorit speichern (eigene "Liste" FAVORIT)
+    public ListenEintragE favoritHinzufuegen(String name, int menge) {
+        ArtikelE artikel = artikelRepo.save(new ArtikelE(name));
+        ListenEintragE eintrag = new ListenEintragE(artikel, menge, "FAVORIT");
+        return (ListenEintragE) repo.save(eintrag);
+    }
 }
