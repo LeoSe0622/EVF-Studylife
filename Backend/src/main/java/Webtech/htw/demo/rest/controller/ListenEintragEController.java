@@ -19,21 +19,21 @@ public class ListenEintragEController {
     Logger L = LoggerFactory.getLogger(ListenEintragEController.class);;
 
     @GetMapping("/einkaufsliste")
-    public List<ListenEintragE> getEinkaufsliste() {
+    public List<ListenEintragE> getEinkaufsliste(@RequestParam("owner") String owner) {
         L.info("Einkaufsliste wird geholt");
-        return service.getListe("EINKAUF");
+        return service.getListe("EINKAUF", owner);
     }
 
     @GetMapping("/stockliste")
-    public List<ListenEintragE> getStockliste() {
+    public List<ListenEintragE> getStockliste(@RequestParam("owner") String owner) {
         L.info("Vorratsliste wird geholt");
-        return service.getListe("STOCK");
+        return service.getListe("STOCK", owner);
     }
 
     @PostMapping("/einkaufsliste")
     public ListenEintragE hinzufuegen(@RequestBody EintragDTO dto) {
         L.info("Eintrag wird der liste hinzugefügt:" + dto);
-        return service.hinzufuegen(dto.getName(), dto.getMenge());
+        return service.hinzufuegen(dto.getName(), dto.getMenge(), dto.getOwner());
     }
 
     @PutMapping("/eintrag/{id}/abhaken")
@@ -55,15 +55,15 @@ public class ListenEintragEController {
     }
 
     @GetMapping("/favoriten")
-    public List<ListenEintragE> getFavoriten() {
+    public List<ListenEintragE> getFavoriten(@RequestParam("owner") String owner) {
         L.info("Ein Favorit wird geholt");
-        return service.getListe("FAVORIT");
+        return service.getListe("FAVORIT", owner);
     }
 
     @PostMapping("/favoriten")
     public ListenEintragE favoritHinzufuegen(@RequestBody EintragDTO dto) {
         L.info("Ein Favorit wird hinzugefügt,id:" + dto);
-        return service.favoritHinzufuegen(dto.getName(), dto.getMenge());
+        return service.favoritHinzufuegen(dto.getName(), dto.getMenge(), dto.getOwner());
     }
 
 }

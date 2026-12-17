@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -17,17 +18,25 @@ public class ListenEintragEService {
     @Autowired
     ArtikelERepo artikelRepo;
 
-    // Alle Einträge einer Liste holen ("EINKAUF" oder "STOCK")
-    public List<ListenEintragE> getListe(String liste) {
-        return repo.findByListe(liste);
+    // Alle Einträge einer Liste ("EINKAUF", "STOCK" oder "FAVORIT") holen, die diesem Nutzer gehören
+    // (wie getAllOwnedBy im ThingService vom Prof: erst holen, dann in Java filtern)
+    public List<ListenEintragE> getListe(String liste, String owner) {
+        List<ListenEintragE> ergebnis = new ArrayList<>();
+        for (ListenEintragE eintrag : repo.findByListe(liste)) {
+            // owner.equals(...) statt eintrag.getOwner().equals(...), weil alte Einträge owner = null haben
+            if (owner.equals(eintrag.getOwner())) {
+                ergebnis.add(eintrag);
+            }
+        }
+        return ergebnis;
     }
 
     // Artikel auf die Einkaufsliste setzen
-    public ListenEintragE hinzufuegen(String name, int menge) {
+    public ListenEintragE hinzufuegen(String name, int menge, String owner) {
         ArtikelE artikel = artikelRepo.save(new ArtikelE(name));
 
         // 3. Eintrag auf der Einkaufsliste anlegen
-        ListenEintragE eintrag = new ListenEintragE(artikel, menge, "EINKAUF");
+        ListenEintragE eintrag = new ListenEintragE(artikel, menge, "EINKAUF", owner);
         return (ListenEintragE) repo.save(eintrag);
     }
 
@@ -51,9 +60,9 @@ public class ListenEintragEService {
     }
 
     // Artikel als Favorit speichern (eigene "Liste" FAVORIT)
-    public ListenEintragE favoritHinzufuegen(String name, int menge) {
+    public ListenEintragE favoritHinzufuegen(String name, int menge, String owner) {
         ArtikelE artikel = artikelRepo.save(new ArtikelE(name));
-        ListenEintragE eintrag = new ListenEintragE(artikel, menge, "FAVORIT");
+        ListenEintragE eintrag = new ListenEintragE(artikel, menge, "FAVORIT", owner);
         return (ListenEintragE) repo.save(eintrag);
     }
 }

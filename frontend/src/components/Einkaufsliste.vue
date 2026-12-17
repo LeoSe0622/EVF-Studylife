@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
+import { useAuth } from '@okta/okta-vue'
 
 type Eintrag = {
   id: number
@@ -10,6 +11,8 @@ type Eintrag = {
 
 const items = ref<Eintrag[]>([])
 const baseUrl = import.meta.env.VITE_APP_BACKEND_BASE_URL
+const $auth = useAuth()
+const email = ref('')   // E-Mail des eingeloggten Nutzers, wird in onMounted gefüllt
 
 const neuerArtikel = ref('')
 const menge = ref(1)
@@ -26,14 +29,14 @@ const favoriten = ref<Eintrag[]>([])
 
 function requestArtikel(): void {
   axios
-    .get<Eintrag[]>(`${baseUrl}/einkaufsliste`)
+    .get<Eintrag[]>(`${baseUrl}/einkaufsliste?owner=${email.value}`)
     .then((response) => (items.value = response.data))
     .catch((error) => console.log(error))
 }
 
 function addArtikel(): void{
   axios
-    .post(`${baseUrl}/einkaufsliste`,  {name : neuerArtikel.value,menge: menge.value})
+    .post(`${baseUrl}/einkaufsliste`,  { name: neuerArtikel.value, menge: menge.value, owner: email.value })
     .then((respone) => {items.value.push(respone.data)
       neuerArtikel.value= ''})
     .catch((error) => console.log(error))
@@ -72,7 +75,7 @@ function kostenAbziehen(): void {
 // Favoriten vom Backend holen
 function requestFavoriten(): void {
   axios
-    .get<Eintrag[]>(`${baseUrl}/favoriten`)
+    .get<Eintrag[]>(`${baseUrl}/favoriten?owner=${email.value}`)
     .then((response) => (favoriten.value = response.data))
     .catch((error) => console.log(error))
 }

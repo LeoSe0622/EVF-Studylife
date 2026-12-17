@@ -11,6 +11,7 @@ import org.slf4j.Logger;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -26,10 +27,10 @@ public class AiController {
     Logger L = LoggerFactory.getLogger(AiController.class);;
 
     @PostMapping("/api/rezeptvorschlag")
-    public ResponseEntity<RezeptDTO> rezeptVorschlagen(@RequestBody RezeptDTO request) {
+    public ResponseEntity<RezeptDTO> rezeptVorschlagen(@RequestParam("owner") String owner ,@RequestBody RezeptDTO request) {
         L.info("Es wird ein rezept erstellt mit der request"+ request);
         // 1. Vorräte aus der Datenbank holen
-        List<ListenEintragE> vorraete = listenService.getListe("STOCK");
+        List<ListenEintragE> vorraete = listenService.getListe("STOCK", owner);
 
         // Ohne Vorräte brauchen wir Gemini gar nicht zu fragen
         if (vorraete.isEmpty()) {

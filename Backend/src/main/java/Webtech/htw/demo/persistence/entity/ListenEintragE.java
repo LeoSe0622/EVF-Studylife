@@ -16,6 +16,7 @@ public class ListenEintragE {
 
     private int menge;
     private String liste;
+    private String owner;   // E-Mail des Okta-Nutzers, dem der Eintrag gehört
 
     public ListenEintragE() {}
 
@@ -23,10 +24,11 @@ public class ListenEintragE {
         this.artikel = artikel;
     }
 
-    public ListenEintragE(ArtikelE artikel, int menge, String liste) {
+    public ListenEintragE(ArtikelE artikel, int menge, String liste, String owner) {
         this.artikel = artikel;
         this.menge = menge;
         this.liste = liste;
+        this.owner = owner;
     }
 
     public Long getId() { return id; }
@@ -40,4 +42,6 @@ public class ListenEintragE {
     public String getListe() { return liste; }
 
     public void setListe(String liste) { this.liste = liste; }
+
+    public String getOwner() { return owner; }
 }
