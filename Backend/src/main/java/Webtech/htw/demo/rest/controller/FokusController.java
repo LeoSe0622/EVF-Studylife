@@ -20,18 +20,18 @@ public class FokusController {
 
     Logger L = LoggerFactory.getLogger(FokusController.class);;
 
-    // GET /fokus/todos -> alle To-Dos
+    // GET /fokus/todos?owner=... -> alle To-Dos dieses Nutzers
     @GetMapping("/fokus/todos")
-    public List<Fokus> getTodos() {
+    public List<Fokus> getTodos(@RequestParam("owner") String owner) {
         L.info("alle todos werden geholt");
-        return service.getAllTodos();
+        return service.getAllTodos(owner);
     }
 
-    // POST /fokus/todos  Body: { "text": "Mathe Blatt 3" } -> neuer Eintrag
+    // POST /fokus/todos  Body: { "text": "Mathe Blatt 3", "owner": "..." } -> neuer Eintrag
     @PostMapping("/fokus/todos")
     public Fokus todoHinzufuegen(@RequestBody FokusDTO dto) {
         L.info("todos werden hinzugefügt");
-        return service.todoHinzufuegen(dto.getText());
+        return service.todoHinzufuegen(dto.getText(), dto.getOwner());
     }
 
     // PUT /fokus/todos/{id}/abhaken -> erledigt umschalten
@@ -48,18 +48,18 @@ public class FokusController {
         service.todoLoeschen(id);
     }
 
-    // GET /fokus/timer -> alle Timer
+    // GET /fokus/timer?owner=... -> alle Timer dieses Nutzers
     @GetMapping("/fokus/timer")
-    public List<TimerE> getTimer() {
-        L.info("Todos werden geholt");
-        return service.getAllTimer();
+    public List<TimerE> getTimer(@RequestParam("owner") String owner) {
+        L.info("Timer werden geholt");
+        return service.getAllTimer(owner);
     }
 
-    // POST /fokus/timer  Body: { "name": "Lernen", "minuten": 25 } -> neuer Timer
+    // POST /fokus/timer  Body: { "name": "Lernen", "minuten": 25, "owner": "..." } -> neuer Timer
     @PostMapping("/fokus/timer")
     public TimerE timerHinzufuegen(@RequestBody TimerDTO dto) {
         L.info("Ein Timer wird hinzugefügt");
-        return service.timerHinzufuegen(dto.getName(), dto.getMinuten());
+        return service.timerHinzufuegen(dto.getName(), dto.getMinuten(), dto.getOwner());
     }
 
     // DELETE /fokus/timer/{id} -> Timer löschen

@@ -11,11 +11,13 @@ public class Fokus {
 
     private String text;
     private boolean erledigt = false;
+    private String owner;   // E-Mail des Okta-Nutzers, dem das To-Do gehört
 
     public Fokus() {}
 
-    public Fokus(String text) {
+    public Fokus(String text, String owner) {
         this.text = text;
+        this.owner = owner;
     }
 
     public Long getId() { return id; }
@@ -27,4 +29,6 @@ public class Fokus {
     public boolean isErledigt() { return erledigt; }
 
     public void setErledigt(boolean erledigt) { this.erledigt = erledigt; }
+
+    public String getOwner() { return owner; }
 }

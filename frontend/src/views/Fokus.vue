@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import axios from 'axios'
+import { useAuth } from '@okta/okta-vue'
 
 type Todo = {
   id: number
@@ -14,6 +15,8 @@ type Timer = {
 }
 
 const baseUrl = import.meta.env.VITE_APP_BACKEND_BASE_URL
+const $auth = useAuth()
+const email = ref('')   // E-Mail des eingeloggten Nutzers, wird in onMounted gefüllt
 
 // =====================================================
 // To-Dos
@@ -24,7 +27,7 @@ const neuesTodo = ref('')
 // alle To-Dos vom Backend holen
 function requestTodos(): void {
   axios
-    .get<Todo[]>(`${baseUrl}/fokus/todos`)
+    .get<Todo[]>(`${baseUrl}/fokus/todos?owner=${email.value}`)
     .then((response) => (todos.value = response.data))
     .catch((error) => console.log(error))
 }
@@ -33,7 +36,7 @@ function requestTodos(): void {
 function addTodo(): void {
   if (neuesTodo.value.trim() === '') return
   axios
-    .post(`${baseUrl}/fokus/todos`, { text: neuesTodo.value })
+    .post(`${baseUrl}/fokus/todos`, { text: neuesTodo.value, owner: email.value })
     .then(() => {
       neuesTodo.value = ''
       requestTodos()
@@ -107,7 +110,7 @@ const neueMinuten = ref<number | null>(null)
 // alle Timer vom Backend holen
 function requestTimer(): void {
   axios
-    .get<Timer[]>(`${baseUrl}/fokus/timer`)
+    .get<Timer[]>(`${baseUrl}/fokus/timer?owner=${email.value}`)
     .then((response) => (timerListe.value = response.data))
     .catch((error) => console.log(error))
 }
@@ -123,7 +126,7 @@ function timerWaehlen(t: Timer): void {
 function timerHinzufuegen(): void {
   if (!neueMinuten.value || neueMinuten.value <= 0) return
   axios
-    .post(`${baseUrl}/fokus/timer`, { minuten: neueMinuten.value })
+    .post(`${baseUrl}/fokus/timer`, { minuten: neueMinuten.value, owner: email.value })
     .then(() => {
       neueMinuten.value = null
       requestTimer()
@@ -139,8 +142,10 @@ function timerLoeschen(id: number): void {
     .catch((error) => console.log(error))
 }
 
-// beim Öffnen der Seite die To-Dos und Timer laden
-onMounted(() => {
+// Erst die E-Mail von Okta holen, dann To-Dos und Timer laden (wie im DynamicForm.vue vom Prof)
+onMounted(async () => {
+  const userClaims = await $auth.getUser()
+  email.value = userClaims.email ? userClaims.email.toString() : ''
   requestTodos()
   requestTimer()
 })

@@ -19,21 +19,25 @@ public class FokusEService {
 
     // ---------- To-Dos ----------
 
-    // Alle To-Do-Einträge holen
-    public List<Fokus> getAllTodos() {
+    // Alle To-Dos holen, die diesem Nutzer gehören
+    // (wie getAllOwnedBy im ThingService vom Prof: findAll() und dann in Java filtern)
+    public List<Fokus> getAllTodos(String owner) {
         List<Fokus> alle = new ArrayList<>();
         for (Fokus todo : repo.findAll()) {
-            alle.add(todo);
+            // owner.equals(...) statt todo.getOwner().equals(...), weil alte Einträge owner = null haben
+            if (owner.equals(todo.getOwner())) {
+                alle.add(todo);
+            }
         }
         return alle;
     }
 
-    // Neuen einzelnen To-Do-Eintrag anlegen
-    public Fokus todoHinzufuegen(String text) {
+    // Neuen einzelnen To-Do-Eintrag für diesen Nutzer anlegen
+    public Fokus todoHinzufuegen(String text, String owner) {
         if (text == null || text.isBlank()) {
             throw new IllegalArgumentException("To-Do darf nicht leer sein");
         }
-        return repo.save(new Fokus(text));
+        return repo.save(new Fokus(text, owner));
     }
 
     // Eintrag abhaken bzw. wieder auf offen setzen
@@ -51,21 +55,23 @@ public class FokusEService {
 
     // ---------- Timer ----------
 
-    // Alle gespeicherten Timer holen
-    public List<TimerE> getAllTimer() {
+    // Alle Timer holen, die diesem Nutzer gehören (gleiches Muster wie bei den To-Dos)
+    public List<TimerE> getAllTimer(String owner) {
         List<TimerE> alle = new ArrayList<>();
         for (TimerE timer : timerRepo.findAll()) {
-            alle.add(timer);
+            if (owner.equals(timer.getOwner())) {
+                alle.add(timer);
+            }
         }
         return alle;
     }
 
-    // Neuen Timer festlegen
-    public TimerE timerHinzufuegen(String name, int minuten) {
+    // Neuen Timer für diesen Nutzer festlegen
+    public TimerE timerHinzufuegen(String name, int minuten, String owner) {
         if (minuten <= 0) {
             throw new IllegalArgumentException("Minuten müssen größer als 0 sein");
         }
-        return timerRepo.save(new TimerE(name, minuten));
+        return timerRepo.save(new TimerE(name, minuten, owner));
     }
 
     // Timer löschen

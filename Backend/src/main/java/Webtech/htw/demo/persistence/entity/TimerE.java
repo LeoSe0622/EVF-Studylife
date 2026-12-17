@@ -11,12 +11,14 @@ public class TimerE {
 
     private String name;
     private int minuten;
+    private String owner;   // E-Mail des Okta-Nutzers, dem der Timer gehört
 
     public TimerE() {}
 
-    public TimerE(String name, int minuten) {
+    public TimerE(String name, int minuten, String owner) {
         this.name = name;
         this.minuten = minuten;
+        this.owner = owner;
     }
 
     public Long getId() { return id; }
@@ -28,5 +30,6 @@ public class TimerE {
     public int getMinuten() { return minuten; }
 
     public void setMinuten(int minuten) { this.minuten = minuten; }
-    //
+
+    public String getOwner() { return owner; }
 }
