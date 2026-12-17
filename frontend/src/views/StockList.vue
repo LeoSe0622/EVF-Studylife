@@ -2,6 +2,7 @@
 
 import { ref,onMounted } from 'vue'
 import axios from 'axios'
+import { useAuth } from '@okta/okta-vue'
 
 type Eintrag = {
   id: number
@@ -15,7 +16,7 @@ const baseUrl = import.meta.env.VITE_APP_BACKEND_BASE_URL
 
 function requestArtikel(): void {
   axios
-    .get<Eintrag[]>(`${baseUrl}/stockliste`)
+    .get<Eintrag[]>(`${baseUrl}/stockliste?owner=${email.value}`)
     .then((response) => (items.value = response.data))
     .catch((error) => console.log(error))
 }
@@ -26,13 +27,16 @@ const rezept = ref('')      // Antwort von Gemini
 const fehler = ref('')      // Fehlermeldung, falls etwas schiefgeht
 const laedt = ref(false)    // true, solange wir auf die Antwort warten
 
+const $auth = useAuth()
+const email = ref('')   // E-Mail des eingeloggten Nutzers, wird in onMounted gefüllt
+
 function rezeptVorschlagen(): void {
   laedt.value = true
   rezept.value = ''
   fehler.value = ''
 
   axios
-    .post<{ text: string }>(`${baseUrl}/api/rezeptvorschlag`, { text: wunsch.value })
+    .post<{ text: string }>(`${baseUrl}/api/rezeptvorschlag?owner=${email.value}`, { text: wunsch.value })
     .then((response) => (rezept.value = response.data.text))
     .catch((error) => {
       console.log(error)
@@ -52,9 +56,11 @@ function eintragLoeschen(id: number): void {
 }
 
 // Liste automatisch laden, sobald die Komponente angezeigt wird
-onMounted(() => {
+onMounted(((async () => {
+  const userClaims = await $auth.getUser()
+  email.value = userClaims.email ? userClaims.email.toString() : ''
   requestArtikel()
-})
+})))
 
 </script>
 

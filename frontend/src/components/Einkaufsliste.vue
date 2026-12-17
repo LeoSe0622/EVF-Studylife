@@ -83,7 +83,7 @@ function requestFavoriten(): void {
 // Artikel als Favorit speichern
 function alsFavorit(name: string, menge: number): void {
   axios
-    .post(`${baseUrl}/favoriten`, { name: name, menge: menge })
+    .post(`${baseUrl}/favoriten`, { name: name, menge: menge, owner:email.value })
     .then(() => requestFavoriten())
     .catch((error) => console.log(error))
 }
@@ -91,7 +91,7 @@ function alsFavorit(name: string, menge: number): void {
 // Favorit auf die Einkaufsliste setzen
 function favoritEinfuegen(name: string, menge: number): void {
   axios
-    .post(`${baseUrl}/einkaufsliste`, { name: name, menge: menge })
+    .post(`${baseUrl}/einkaufsliste`, { name: name, menge: menge, owner: email.value })
     .then(() => requestArtikel())
     .catch((error) => console.log(error))
 }
@@ -105,7 +105,9 @@ function favoritLoeschen(id: number): void {
 }
 
 // Liste automatisch laden, sobald die Komponente angezeigt wird
-onMounted(() => {
+onMounted(async () => {
+  const userClaims = await $auth.getUser()
+  email.value = userClaims.email ? userClaims.email.toString() : ''
   requestArtikel()
   requestFavoriten()
 })
