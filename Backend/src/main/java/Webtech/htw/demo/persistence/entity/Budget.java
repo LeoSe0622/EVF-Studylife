@@ -7,12 +7,16 @@ import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 
+// Neuer Tabellenname, weil sich der Primary Key von Long (user_id) zu String (owner) geändert hat.
+// ddl-auto: update kann einen bestehenden Primary Key nicht ändern, legt aber neue Tabellen automatisch an.
+// Die alte Tabelle "budget" wird nicht mehr benutzt.
+@Table(name = "budget_pro_nutzer")
 @Entity
 public class Budget {
 
-    // Jeder User hat genau ein Budget -> user_id ist gleichzeitig der Primary Key
+    // Jeder User hat genau ein Budget -> seine E-Mail (owner) von Okta ist gleichzeitig der Primary Key
     @Id
-    private Long userId;
+    private String owner;
 
     // BigDecimal statt double: keine Rundungsfehler bei Geldbeträgen
     private double amount = 0.0;
@@ -21,12 +25,12 @@ public class Budget {
         // von JPA benötigt
     }
 
-    public Budget(Long userId) {
-        this.userId = userId;
+    public Budget(String owner) {
+        this.owner = owner;
     }
 
-    public Long getUserId() {
-        return userId;
+    public String getOwner() {
+        return owner;
     }
 
     public double getAmount() {

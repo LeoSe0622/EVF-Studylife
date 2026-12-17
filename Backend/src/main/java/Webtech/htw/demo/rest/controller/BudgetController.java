@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -19,24 +20,24 @@ public class BudgetController {
 
     Logger L = LoggerFactory.getLogger(BudgetController.class);;
 
-    // GET /api/budget -> aktuelles Budget
+    // GET /api/budget?owner=... -> aktuelles Budget dieses Nutzers
     @GetMapping("/api/budget")
-    public Budget getBudget() {
+    public Budget getBudget(@RequestParam("owner") String owner) {
         L.info("das aktuelle Buget wird geholt");
-        return service.get();
+        return service.get(owner);
     }
 
-    // PUT /api/budget  Body: { "amount": 250.50 } -> Budget überschreiben
+    // PUT /api/budget  Body: { "amount": 250.50, "owner": "..." } -> Budget überschreiben
     @PutMapping("/api/budget")
     public Budget setBudget(@RequestBody BudgetDto dto) {
         L.info("ein neues Buget wird gesetzt");
-        return service.save(dto.getAmount());
+        return service.save(dto.getAmount(), dto.getOwner());
     }
 
-    // PUT /api/budget/ausgabe  Body: { "amount": 42.80 } -> Kosten abziehen
+    // PUT /api/budget/ausgabe  Body: { "amount": 42.80, "owner": "..." } -> Kosten abziehen
     @PutMapping("/api/budget/ausgabe")
     public Budget ausgabeAbziehen(@RequestBody BudgetDto dto) {
         L.info("Der einkauf wird vom Buget abgezogen");
-        return service.einkauf(dto.getAmount());
+        return service.einkauf(dto.getAmount(), dto.getOwner());
     }
 }

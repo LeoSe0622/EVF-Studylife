@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
+import { useAuth } from '@okta/okta-vue'
 
 type BudgetResponse = {
   amount: number
 }
 
 const baseUrl = import.meta.env.VITE_APP_BACKEND_BASE_URL
+const $auth = useAuth()
+const email = ref('')   // E-Mail des eingeloggten Nutzers, wird in onMounted gefüllt
 
 const budget = ref(0)        // aktuell gespeichertes Budget
 const input = ref('')        // Text im Eingabefeld
@@ -15,7 +18,7 @@ const error = ref('')        // Fehlermeldung für den User
 // Budget vom Backend holen.
 function requestBudget(): void {
   axios
-    .get<BudgetResponse>(`${baseUrl}/api/budget`)
+    .get<BudgetResponse>(`${baseUrl}/api/budget?owner=${email.value}`)
     .then((response) => (budget.value = response.data.amount))
     .catch((e) => {
       error.value = 'Budget konnte nicht geladen werden. Läuft das Backend?'
@@ -36,7 +39,7 @@ function saveBudget(): void {
   }
 
   axios
-    .put<BudgetResponse>(`${baseUrl}/api/budget`, { amount })
+    .put<BudgetResponse>(`${baseUrl}/api/budget`, { amount: amount, owner: email.value })
     .then((response) => {
       budget.value = response.data.amount
       input.value = ''
@@ -47,8 +50,12 @@ function saveBudget(): void {
     })
 }
 
-// Beim Öffnen der Seite automatisch laden
-onMounted(requestBudget)
+// Erst die E-Mail von Okta holen, dann das Budget laden (wie im DynamicForm.vue vom Prof)
+onMounted(async () => {
+  const userClaims = await $auth.getUser()
+  email.value = userClaims.email ? userClaims.email.toString() : ''
+  requestBudget()
+})
 </script>
 
 <template>

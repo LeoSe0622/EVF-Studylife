@@ -63,7 +63,7 @@ function einkaufAbschließen(): void{
 
 function kostenAbziehen(): void {
   axios
-    .put(`${baseUrl}/api/budget/ausgabe`, { amount: kosten.value })
+    .put(`${baseUrl}/api/budget/ausgabe`, { amount: kosten.value, owner: email.value })
     .then(() => {
       kosten.value = 0
       zeigeKosten.value = false   // Eingabe wieder ausblenden
