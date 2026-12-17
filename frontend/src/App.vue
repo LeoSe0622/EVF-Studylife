@@ -4,7 +4,31 @@ import HelloWorld from './components/HelloWorld.vue'
 import { Collapse } from 'bootstrap'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
+import { ref, onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { useAuth } from '@okta/okta-vue'
 
+const $auth = useAuth()
+const $route = useRoute()
+const authenticated = ref(false)
+
+// fragt Okta, ob gerade jemand eingeloggt ist, und speichert das Ergebnis
+async function isAuthenticated () {
+  authenticated.value = await $auth.isAuthenticated()
+}
+
+// bei jedem Seitenwechsel neu prüfen
+watch(() => $route.path, isAuthenticated)
+
+onMounted(async () => {
+  await isAuthenticated()
+  // bei jeder Änderung des Login-Zustands (Login, Logout, Token abgelaufen) neu prüfen
+  $auth.authStateManager.subscribe(isAuthenticated)
+})
+
+async function logout () {
+  await $auth.signOut()
+}
 </script>
 
 <template>
@@ -22,6 +46,8 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js'
               <li class="nav-item"><RouterLink class="nav-link" active-class="active" to="/Dashboard">Dashboard</RouterLink></li>
               <li class="nav-item"><RouterLink class="nav-link" active-class="active" to="/Stocklist">Vorratsliste</RouterLink></li>
               <li class="nav-item"><RouterLink class="nav-link" active-class="active" to="/Fokus">Fokusmode</RouterLink></li>
+              <li class="nav-item" v-if="!authenticated"><RouterLink class="nav-link" to="/login">Login</RouterLink></li>
+              <li class="nav-item" v-else><a class="nav-link" href="#" @click.prevent="logout">Logout</a></li>
             </ul>
           </div>
         </nav>

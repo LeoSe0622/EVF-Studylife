@@ -16,8 +16,13 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
-    "axios": "^1.20.0",
+    "@floating-ui/dom": "^1.8.0",
+    "@okta/okta-auth-js": "^8.0.1",
+    "@okta/okta-signin-widget": "^7.54.0",
+    "@okta/okta-vue": "^5.9.0",
+    "axios": "^1.22.0",
     "bootstrap": "^6.0.0-alpha.2",
+    "vanilla-calendar-pro": "^3.4.3",
     "vue": "^3.5.42",
     "vue-router": "^5.3.1"
   },
