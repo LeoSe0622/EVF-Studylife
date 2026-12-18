@@ -47,42 +47,6 @@ import { RouterLink } from 'vue-router'
         </div>
       </div>
 
-      <!-- ========== 3. So funktioniert's ========== -->
-      <h2 class="mb-4">So funktioniert's</h2>
-
-      <!-- col-md-6 col-lg-3 = Tablet: 2 nebeneinander, großer Bildschirm: 4 nebeneinander -->
-      <div class="row g-4 mb-5">
-        <div class="col-md-6 col-lg-3">
-          <div class="bg-body-tertiary rounded-3 p-4 h-100">
-            <!-- große grüne Zahl -->
-            <p class="display-6 fw-bold text-success mb-1">1</p>
-            <h3 class="h5">Budget festlegen</h3>
-            <p>Trag im Dashboard ein, wie viel Geld du diesen Monat einplanst.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="bg-body-tertiary rounded-3 p-4 h-100">
-            <p class="display-6 fw-bold text-success mb-1">2</p>
-            <h3 class="h5">Einkaufsliste schreiben</h3>
-            <p>Schreib auf, was du brauchst. Mit ★ speicherst du Favoriten.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="bg-body-tertiary rounded-3 p-4 h-100">
-            <p class="display-6 fw-bold text-success mb-1">3</p>
-            <h3 class="h5">Einkauf abschließen</h3>
-            <p>Hak ab, was du gekauft hast. Die Artikel kommen in den Vorrat, die Kosten werden vom Budget abgezogen.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="bg-body-tertiary rounded-3 p-4 h-100">
-            <p class="display-6 fw-bold text-success mb-1">4</p>
-            <h3 class="h5">Aus dem Vorrat kochen</h3>
-            <p>In der Vorratsliste bekommst du einen Rezeptvorschlag aus dem, was du hast.</p>
-          </div>
-        </div>
-      </div>
-
       <!-- ========== 4. Alle Bereiche ========== -->
       <h2 class="mb-4">Deine Bereiche</h2>
 
