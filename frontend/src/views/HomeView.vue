@@ -6,7 +6,7 @@ import { RouterLink } from 'vue-router'
   <!-- page = schwarze Box wie bei der Vorratsliste, data-bs-theme="dark" = Bootstrap dunkel -->
   <div class="page" data-bs-theme="dark">
     <!-- container-fluid = volle Breite, beginnt links -->
-    <div class="container-fluid py-4">
+    <div class="container py-4">
 
       <!-- ========== 1. Begrüßung ========== -->
       <!-- bg-body-tertiary = dunkelgrauer Kasten (wegen dark-Theme), p-5 = viel Innenabstand -->
