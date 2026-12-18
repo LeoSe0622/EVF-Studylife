@@ -111,9 +111,8 @@ onUnmounted(() => clearInterval(interval))
 </script>
 
 <template>
-  <!-- Timer unter den To-Dos. mt-5 pt-5 = großer Abstand nach oben,
-       width: 260px = Timer bleibt links und schmal -->
-  <div class="d-flex flex-column align-items-center gap-3 mt-5 pt-5" style="width: 260px">
+  <!-- rechte Seite: Timer -->
+  <div class="d-flex flex-column align-items-center gap-3 mt-5">
     <!-- rounded-circle = Kreis -->
     <div class="rounded-circle border border-4 d-flex flex-column align-items-center justify-content-center" style="width: 220px; height: 220px">
       <span class="text-secondary">Timer</span>
@@ -147,3 +146,7 @@ onUnmounted(() => clearInterval(interval))
     </div>
   </div>
 </template>
+
+<style scoped>
+
+</style>

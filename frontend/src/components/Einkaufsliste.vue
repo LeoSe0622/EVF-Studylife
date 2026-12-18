@@ -115,8 +115,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <!-- ohne "container" steht die Liste links, max-width = nicht breiter als 600px -->
-  <div class="py-4" style="max-width: 600px">
+  <div class="container py-4" style="max-width: 600px">
     <!-- card = Kasten mit Rahmen -->
     <div class="card">
       <div class="card-body">
@@ -157,8 +156,8 @@ onMounted(async () => {
       </div>
     </div>
 
-    <!-- Favoriten: mt-5 = großer Abstand nach oben -->
-    <h3 class="h6 mt-5">Favoriten</h3>
+    <!-- Favoriten: Klick auf den Kasten = Artikel kommt auf die Einkaufsliste -->
+    <h3 class="h6">Favoriten</h3>
     <div class="mb-3">
   <span v-for="f in favoriten" :key="f.id" class="me-2">
     <button class="btn btn-outline-primary" @click="favoritEinfuegen(f.artikel.name, f.menge)">

@@ -1,7 +1,8 @@
 @import './base.css';
 
 #app {
-  margin: 0;          /* vorher: margin: 0 auto;  (auto = zentrieren) */
+  max-width: 1280px;
+  margin: 0 auto;
   padding: 2rem;
   font-weight: normal;
 }

@@ -4,11 +4,11 @@ import Timer from '@/components/Timer.vue'
 </script>
 
 <template>
-  <!-- container-fluid = volle Breite, beginnt links. Ohne d-md-flex steht der Timer unter den To-Dos -->
-  <div class="container-fluid py-4">
-    <!-- oben: To-Do-Liste -->
+  <!-- d-md-flex = ab Tablet-Breite nebeneinander, gap-5 = Abstand dazwischen -->
+  <div class="container py-4 d-md-flex gap-5">
+    <!-- linke Seite: To-Do-Liste -->
     <Todo/>
-    <!-- darunter: Timer -->
+    <!-- rechte Seite: Timer -->
     <Timer/>
   </div>
 </template>

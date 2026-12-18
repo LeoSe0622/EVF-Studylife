@@ -39,18 +39,17 @@ onMounted(async () => {
 
 <template>
   <!-- Historie der Abzüge -->
-  <div>
-    <!-- fs-2 = gleich groß wie die Überschrift "Budget" -->
-    <div class="fs-2 mb-3">Historie</div>
+  <div class="text-start mt-5" style="max-width: 500px">
+    <div class="fs-4 mb-2">Historie</div>
 
     <p v-if="historie.length === 0" class="text-muted">Noch keine Abzüge.</p>
 
-    <!-- list-group = Liste mit Linien, py-3 = höhere Einträge -->
+    <!-- list-group = Liste mit Linien zwischen den Einträgen -->
     <ul v-else class="list-group">
       <li
         v-for="h in historie"
         :key="h.id"
-        class="list-group-item d-flex justify-content-between align-items-center py-3"
+        class="list-group-item d-flex justify-content-between align-items-center"
       >
         <div>
           <div class="text-danger fw-semibold">− {{ h.betrag.toFixed(2) }} €</div>
