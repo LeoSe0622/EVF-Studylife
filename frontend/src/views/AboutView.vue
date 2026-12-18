@@ -2,16 +2,10 @@
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
 import { useAuth } from '@okta/okta-vue'
+import BudgetHistorie from '@/components/BudgetHistorie.vue'
 
 type BudgetResponse = {
   amount: number
-}
-
-type HistorieEintrag = {
-  id: number
-  betrag: number
-  restBudget: number
-  datum: string
 }
 
 const baseUrl = import.meta.env.VITE_APP_BACKEND_BASE_URL
@@ -21,7 +15,6 @@ const email = ref('')   // E-Mail des eingeloggten Nutzers, wird in onMounted ge
 const budget = ref(0)                       // aktuell gespeichertes Budget
 const input = ref('')                       // Text im Eingabefeld
 const error = ref('')                       // Fehlermeldung für den User
-const historie = ref<HistorieEintrag[]>([]) // alle bisherigen Abzüge
 
 // Budget vom Backend holen.
 function requestBudget(): void {
@@ -32,14 +25,6 @@ function requestBudget(): void {
       error.value = 'Budget konnte nicht geladen werden. Läuft das Backend?'
       console.log(e)
     })
-}
-
-// Alle Abzüge dieses Nutzers vom Backend holen (neueste zuerst)
-function requestHistorie(): void {
-  axios
-    .get<HistorieEintrag[]>(`${baseUrl}/api/budget/historie?owner=${email.value}`)
-    .then((response) => (historie.value = response.data))
-    .catch((e) => console.log(e))
 }
 
 // Neues Budget an das Backend schicken
@@ -66,17 +51,12 @@ function saveBudget(): void {
     })
 }
 
-// Datum lesbar machen, z. B. "17.12.2026, 17:45"
-function formatDatum(datum: string): string {
-  return new Date(datum).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })
-}
-
-// Erst die E-Mail von Okta holen, dann Budget und Historie laden (wie im DynamicForm.vue vom Prof)
+// Erst die E-Mail von Okta holen, dann Budget laden (wie im DynamicForm.vue vom Prof)
+// Die Historie lädt sich jetzt selbst in BudgetHistorie.vue
 onMounted(async () => {
   const userClaims = await $auth.getUser()
   email.value = userClaims.email ? userClaims.email.toString() : ''
   requestBudget()
-  requestHistorie()
 })
 </script>
 
@@ -112,27 +92,8 @@ onMounted(async () => {
 
     <p v-if="error" class="text-danger text-start mt-2">{{ error }}</p>
 
-    <!-- Historie der Abzüge -->
-    <div class="text-start mt-5" style="max-width: 500px">
-      <div class="fs-4 mb-2">Historie</div>
-
-      <p v-if="historie.length === 0" class="text-muted">Noch keine Abzüge.</p>
-
-      <!-- list-group = Liste mit Linien zwischen den Einträgen -->
-      <ul v-else class="list-group">
-        <li
-          v-for="h in historie"
-          :key="h.id"
-          class="list-group-item d-flex justify-content-between align-items-center"
-        >
-          <div>
-            <div class="text-danger fw-semibold">− {{ h.betrag.toFixed(2) }} €</div>
-            <small class="text-muted">{{ formatDatum(h.datum) }}</small>
-          </div>
-          <span class="badge bg-secondary">Rest: {{ h.restBudget.toFixed(2) }} €</span>
-        </li>
-      </ul>
-    </div>
+    <!-- Historie der Abzüge, steckt jetzt in components/BudgetHistorie.vue -->
+    <BudgetHistorie />
 
   </div>
 </template>
