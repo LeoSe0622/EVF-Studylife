@@ -40,7 +40,7 @@ function toggle(): void {
   } else {
     running.value = true
     // jede Sekunde eins runterzählen, bei 0 anhalten
-    interval = setInterval(() => {
+    interval = window.setInterval(() => {   // window. = Browser-Version, gibt eine number zurück
       if (seconds.value > 0) {
         seconds.value--
       } else {
