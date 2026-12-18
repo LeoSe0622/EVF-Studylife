@@ -34,11 +34,15 @@ async function logout () {
 <template>
   <head> EVF-Studylife </head>
 
-  <header>
+  <!-- NEU: Banner. bg-subtle-success = hellgrün, data-bs-theme="light" = im Banner gilt der helle Modus,
+       damit Links und Logo dunkel und gut lesbar sind. rounded-4 = runde Ecken,
+       p-5 = Innenabstand, mb-9 = Abstand nach unten, shadow-sm = leichter Schatten -->
+  <header class="bg-subtle-success rounded-4 p-5 mb-9 shadow-sm" data-bs-theme="light">
     <div class="wrapper">
       <HelloWorld msg="EVF-Studylife" />
       <nav v-if="$route.path !== '/'">
-        <nav class="navbar navbar-expand bg-1 fg-2">
+        <!-- NEU: bg-transparent statt bg-1, damit kein weißer Streifen über dem Banner liegt -->
+        <nav class="navbar navbar-expand bg-transparent fg-2">
           <div class="container-fluid">
             <RouterLink class="navbar-brand" to="/">EVF-Studylife</RouterLink>
             <ul class="navbar-nav">

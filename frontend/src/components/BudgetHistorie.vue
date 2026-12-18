@@ -39,9 +39,9 @@ onMounted(async () => {
 
 <template>
   <!-- Historie der Abzüge -->
-  <div class="text-start mt-5" style="max-width: 500px">
-    <div class="fs-4 mb-2">Historie</div>
-
+  <div>
+    <!-- fs-4xl = gleich groß wie die Überschrift "Budget" -->
+    <div class="fs-2xl mb-5">Historie</div>
     <p v-if="historie.length === 0" class="text-muted">Noch keine Abzüge.</p>
 
     <!-- list-group = Liste mit Linien zwischen den Einträgen -->

@@ -48,9 +48,6 @@ onMounted(((async () => {
   <div class="page" data-bs-theme="dark">
     <h1>Vorratsliste</h1>
 
-    <!-- btn btn-success = grüner Button, mb-3 = Abstand nach unten -->
-    <button class="btn btn-success mb-3" @click="requestArtikel()">Liste laden</button>
-
     <!-- table-striped = jede zweite Zeile etwas heller -->
     <table class="stock-table table table-striped">
       <thead>

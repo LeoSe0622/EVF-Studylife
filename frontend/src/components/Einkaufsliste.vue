@@ -115,56 +115,67 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="container py-4" style="max-width: 600px">
-    <!-- card = Kasten mit Rahmen -->
-    <div class="card">
-      <div class="card-body">
+  <div class="container py-4">
 
-        <h2 class="h4 mb-3">Einkaufsliste</h2>
+    <!-- NEU: große Überschrift wie bei Dashboard, To-Dos und Vorratsliste -->
+    <h1>Einkaufsliste</h1>
 
-        <!-- input-group = Felder und Button in einer Zeile -->
-        <div class="input-group mb-2">
-          <input v-model="neuerArtikel" class="form-control" placeholder="Artikelname" />
-          <input v-model.number="menge" type="number" class="form-control" style="max-width: 80px" />
-          <button class="btn btn-success" @click="addArtikel()">Hinzufügen</button>
-        </div>
-        <button class="btn btn-outline-secondary mb-3" @click="requestArtikel()">Liste Laden laden</button>
+    <!-- NEU: mt-9 = Abstand nach oben (wie im Dashboard). row = Zeile mit Spalten, g-12 = großer Abstand dazwischen -->
+    <div class="row g-12 mt-9">
 
-        <!-- list-group = Liste mit Linien zwischen den Einträgen -->
-        <ul class="list-group mb-3">
-          <li v-for="e in items" :key="e.id" class="list-group-item d-flex align-items-center gap-2">
-            <input type="checkbox" :value="e.id" v-model="gekauft" class="form-check-input mt-0" /> <!-- in die const binden-->
-            <span>{{ e.menge }}× {{ e.artikel.name }}</span> <!-- span um zu sagen was durchgestrichen werden soll-->
-            <button class="btn btn-sm btn-warning" @click="alsFavorit(e.artikel.name, e.menge)">★</button>
-          </li>
-        </ul>
+      <!-- linke Spalte: Einkaufsliste. md:col-6 = ab Tablet halbe Breite -->
+      <div class="md:col-6">
+        <!-- card = Kasten mit Rahmen -->
+        <div class="card">
+          <div class="card-body">
 
+            <!-- input-group = Felder und Button in einer Zeile -->
+            <div class="input-group mb-3">
+              <input v-model="neuerArtikel" class="form-control" placeholder="Artikelname" />
+              <input v-model.number="menge" type="number" class="form-control" style="max-width: 80px" />
+              <button class="btn btn-success" @click="addArtikel()">Hinzufügen</button>
+            </div>
 
-        <!-- um einkauf abzuschließen-->
-        <!-- w-100 = Button über die ganze Breite -->
-        <button class="btn btn-primary w-100" @click="einkaufAbschließen()">Einkauf abschließen</button>
+            <!-- list-group = Liste mit Linien zwischen den Einträgen -->
+            <ul class="list-group mb-3">
+              <li v-for="e in items" :key="e.id" class="list-group-item d-flex align-items-center gap-2">
+                <input type="checkbox" :value="e.id" v-model="gekauft" class="form-check-input mt-0" /> <!-- in die const binden-->
+                <span>{{ e.menge }}× {{ e.artikel.name }}</span> <!-- span um zu sagen was durchgestrichen werden soll-->
+                <button class="btn btn-sm btn-warning" @click="alsFavorit(e.artikel.name, e.menge)">★</button>
+              </li>
+            </ul>
 
-        <!-- erscheint erst nach dem Abschließen -->
-        <div v-if="zeigeKosten" class="mt-4">
-          <p class="mb-2">Was hat der Einkauf gekostet?</p>
-          <div class="input-group">
-            <input v-model.number="kosten" type="number" class="form-control" />
-            <button class="btn btn-warning" @click="kostenAbziehen()">Abziehen</button>
+            <!-- um einkauf abzuschließen-->
+            <!-- w-100 = Button über die ganze Breite -->
+            <button class="btn btn-primary w-100" @click="einkaufAbschließen()">Einkauf abschließen</button>
+
+            <!-- erscheint erst nach dem Abschließen -->
+            <div v-if="zeigeKosten" class="mt-4">
+              <p class="mb-2">Was hat der Einkauf gekostet?</p>
+              <div class="input-group">
+                <input v-model.number="kosten" type="number" class="form-control" />
+                <button class="btn btn-warning" @click="kostenAbziehen()">Abziehen</button>
+              </div>
+            </div>
+
           </div>
         </div>
-
       </div>
-    </div>
 
-    <!-- Favoriten: Klick auf den Kasten = Artikel kommt auf die Einkaufsliste -->
-    <h3 class="h6">Favoriten</h3>
-    <div class="mb-3">
-  <span v-for="f in favoriten" :key="f.id" class="me-2">
-    <button class="btn btn-outline-primary" @click="favoritEinfuegen(f.artikel.name, f.menge)">
-      {{ f.menge }}× {{ f.artikel.name }}
-    </button>
-    <button class="btn btn-sm btn-outline-danger" @click="favoritLoeschen(f.id)">×</button>
-  </span>
+      <!-- rechte Spalte: Favoriten. Klick auf den Kasten = Artikel kommt auf die Einkaufsliste -->
+      <div class="md:col-6">
+        <!-- NEU: fs-2xl = gleich groß wie "Budget" und "Historie", mb-5 = Abstand nach unten -->
+        <div class="fs-2xl mb-5">Favoriten</div>
+        <div class="mb-3">
+          <span v-for="f in favoriten" :key="f.id" class="me-2">
+            <button class="btn btn-outline-primary" @click="favoritEinfuegen(f.artikel.name, f.menge)">
+              {{ f.menge }}× {{ f.artikel.name }}
+            </button>
+            <button class="btn btn-sm btn-outline-danger" @click="favoritLoeschen(f.id)">×</button>
+          </span>
+        </div>
+      </div>
+
     </div>
   </div>
 </template>

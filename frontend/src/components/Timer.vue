@@ -111,12 +111,14 @@ onUnmounted(() => clearInterval(interval))
 </script>
 
 <template>
-  <!-- rechte Seite: Timer -->
-  <div class="d-flex flex-column align-items-center gap-3 mt-5">
-    <!-- rounded-circle = Kreis -->
-    <div class="rounded-circle border border-4 d-flex flex-column align-items-center justify-content-center" style="width: 220px; height: 220px">
-      <span class="text-secondary">Timer</span>
-      <span class="display-5 fw-bold">{{ display }}</span>
+  <!-- Timer unter den To-Dos. mt-12 = 3rem Außenabstand, pt-12 = 3rem Innenabstand (zusammen 6rem) -->
+  <div class="d-flex flex-column align-items-center gap-3 mt-12 pt-12">
+    <!-- NEU: rounded-circle = Kreis, 260px damit die größere Zeit hineinpasst -->
+    <div class="rounded-circle border border-4 d-flex flex-column align-items-center justify-content-center" style="width: 260px; height: 260px">
+      <!-- NEU: fs-lg = "Timer" etwas größer -->
+      <span class="text-secondary fs-lg">Timer</span>
+      <!-- NEU: fs-5xl = sehr große Zeitanzeige -->
+      <span class="fs-5xl fw-bold">{{ display }}</span>
     </div>
 
     <div class="d-flex gap-2">
