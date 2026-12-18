@@ -5,7 +5,8 @@ import { RouterLink } from 'vue-router'
 <template>
   <!-- page = schwarze Box wie bei der Vorratsliste, data-bs-theme="dark" = Bootstrap dunkel -->
   <div class="page" data-bs-theme="dark">
-    <div class="container py-4">
+    <!-- container-fluid = volle Breite, beginnt links -->
+    <div class="container-fluid py-4">
 
       <!-- ========== 1. Begrüßung ========== -->
       <!-- bg-body-tertiary = dunkelgrauer Kasten (wegen dark-Theme), p-5 = viel Innenabstand -->
@@ -24,30 +25,36 @@ import { RouterLink } from 'vue-router'
       <!-- ========== 2. Probleme ========== -->
       <h2 class="mb-4">Kommt dir das bekannt vor?</h2>
 
-      <!-- row + col-md-4 = drei Spalten nebeneinander, g-4 = Abstand dazwischen -->
+      <!-- col-md-6 col-lg-3 = Tablet: 2 nebeneinander, großer Bildschirm: 4 nebeneinander -->
       <div class="row g-4 mb-5">
-        <div class="col-md-4">
+        <div class="col-md-6 col-lg-3">
           <!-- h-100 = alle Kästen gleich hoch -->
           <div class="border rounded-3 p-4 h-100">
             <p class="fs-5">Reicht dein Geld nicht bis Monatsende?</p>
             <RouterLink to="/Dashboard" class="btn btn-outline-success btn-sm">Budget planen</RouterLink>
           </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-6 col-lg-3">
           <div class="border rounded-3 p-4 h-100">
             <p class="fs-5">Vergisst du im Laden, was du brauchst?</p>
             <RouterLink to="/GList" class="btn btn-outline-success btn-sm">Einkaufsliste schreiben</RouterLink>
           </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-6 col-lg-3">
           <div class="border rounded-3 p-4 h-100">
             <p class="fs-5">Keine Ahnung, was in deinem Kühlschrank ist?</p>
             <RouterLink to="/Stocklist" class="btn btn-outline-success btn-sm">Vorrat ansehen</RouterLink>
           </div>
         </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="border rounded-3 p-4 h-100">
+            <p class="fs-5">Schweifst du beim Lernen ständig ab?</p>
+            <RouterLink to="/Fokus" class="btn btn-outline-success btn-sm">Fokusmode starten</RouterLink>
+          </div>
+        </div>
       </div>
 
-      <!-- ========== 4. Alle Bereiche ========== -->
+      <!-- ========== 3. Alle Bereiche ========== -->
       <h2 class="mb-4">Deine Bereiche</h2>
 
       <div class="row g-4 mb-5">
@@ -96,4 +103,3 @@ import { RouterLink } from 'vue-router'
   box-sizing: border-box;
 }
 </style>
-//

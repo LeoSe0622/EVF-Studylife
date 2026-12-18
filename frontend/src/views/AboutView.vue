@@ -61,39 +61,45 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="container py-4">
+  <!-- container-fluid = volle Breite, beginnt links -->
+  <div class="container-fluid py-4">
 
-    <h1>Dashboard</h1>
+    <h1 class="mb-5">Dashboard</h1>
 
-    <!-- text-start = linksbündig -->
-    <div class="text-start mt-5">
-      <!-- fs-2 = größere Überschrift für "Budget" -->
-      <div class="fs-2">Budget</div>
-      <!-- display-5 = sehr große Zahl, fw-semibold = halbfett, px-3 py-1 = Innenabstand -->
-      <div class="d-inline-block border rounded-3 px-3 py-1 display-5 fw-semibold">
-        {{ budget.toFixed(2) }}
+    <!-- row = Zeile, g-5 = großer Abstand zwischen den Spalten -->
+    <div class="row g-5">
+
+      <!-- linke Spalte: Budget anlegen. col-md-6 = halbe Breite ab Tablet -->
+      <div class="col-md-6">
+        <div class="fs-2 mb-3">Budget</div>
+
+        <!-- display-4 = sehr große Zahl, px-4 py-2 = Innenabstand -->
+        <div class="d-inline-block border rounded-3 px-4 py-2 display-4 fw-semibold">
+          {{ budget.toFixed(2) }}
+        </div>
+
+        <!-- gap-3 = Abstand zwischen Feld und Button, mt-4 = Abstand nach oben -->
+        <div class="d-flex gap-3 mt-4">
+          <input
+            v-model="input"
+            class="form-control form-control-lg w-auto"
+            size="15"
+            type="text"
+            inputmode="decimal"
+            placeholder="Neues Budget"
+            @keyup.enter="saveBudget"
+          />
+          <button class="btn btn-success btn-lg" @click="saveBudget">Speichern</button>
+        </div>
+
+        <p v-if="error" class="text-danger mt-3">{{ error }}</p>
       </div>
+
+      <!-- rechte Spalte: Historie (steckt in components/BudgetHistorie.vue) -->
+      <div class="col-md-6">
+        <BudgetHistorie />
+      </div>
+
     </div>
-
-    <!-- justify-content-start = Feld und Button links -->
-    <div class="d-flex justify-content-start gap-2 mt-3">
-      <!-- form-control-lg / btn-lg = passend zur größeren Anzeige -->
-      <input
-        v-model="input"
-        class="form-control form-control-lg w-auto"
-        size="15"
-        type="text"
-        inputmode="decimal"
-        placeholder="Neues Budget"
-        @keyup.enter="saveBudget"
-      />
-      <button class="btn btn-success btn-lg" @click="saveBudget">Speichern</button>
-    </div>
-
-    <p v-if="error" class="text-danger text-start mt-2">{{ error }}</p>
-
-    <!-- Historie der Abzüge, steckt jetzt in components/BudgetHistorie.vue -->
-    <BudgetHistorie />
-
   </div>
 </template>

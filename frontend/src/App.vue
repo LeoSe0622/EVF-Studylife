@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
-import { Collapse } from 'bootstrap'
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import { ref, onMounted, watch } from 'vue'
@@ -34,7 +35,9 @@ async function logout () {
 <template>
   <head> EVF-Studylife </head>
 
-  <header>
+  <!-- Banner: bg-light = heller Hintergrund, rounded-3 = runde Ecken,
+       p-3 = Innenabstand, mb-4 = Abstand nach unten, shadow-sm = leichter Schatten -->
+  <header class="bg-light rounded-3 p-3 mb-4 shadow-sm">
     <div class="wrapper">
       <HelloWorld msg="EVF-Studylife" />
       <nav v-if="$route.path !== '/'">
