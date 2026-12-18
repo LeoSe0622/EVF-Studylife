@@ -147,14 +147,14 @@ onMounted(async () => {
 
             <!-- um einkauf abzuschließen-->
             <!-- w-100 = Button über die ganze Breite -->
-            <button class="btn btn-primary w-100" @click="einkaufAbschließen()">Einkauf abschließen</button>
+            <button class="btn btn-success w-100" @click="einkaufAbschließen()">Einkauf abschließen</button>
 
             <!-- erscheint erst nach dem Abschließen -->
             <div v-if="zeigeKosten" class="mt-4">
               <p class="mb-2">Was hat der Einkauf gekostet?</p>
               <div class="input-group">
                 <input v-model.number="kosten" type="number" class="form-control" />
-                <button class="btn btn-warning" @click="kostenAbziehen()">Abziehen</button>
+                <button class="btn btn-success" @click="kostenAbziehen()">Abziehen</button>
               </div>
             </div>
 
@@ -165,10 +165,10 @@ onMounted(async () => {
       <!-- rechte Spalte: Favoriten. Klick auf den Kasten = Artikel kommt auf die Einkaufsliste -->
       <div class="md:col-6">
         <!-- NEU: fs-2xl = gleich groß wie "Budget" und "Historie", mb-5 = Abstand nach unten -->
-        <div class="fs-2xl mb-5">Favoriten</div>
+        <h2 class="fs-2xl mb-5">Favoriten</h2>
         <div class="mb-3">
           <span v-for="f in favoriten" :key="f.id" class="me-2">
-            <button class="btn btn-outline-primary" @click="favoritEinfuegen(f.artikel.name, f.menge)">
+            <button class="btn btn-outline-success" @click="favoritEinfuegen(f.artikel.name, f.menge)">
               {{ f.menge }}× {{ f.artikel.name }}
             </button>
             <button class="btn btn-sm btn-outline-danger" @click="favoritLoeschen(f.id)">×</button>
@@ -185,9 +185,4 @@ input:checked + span {
   text-decoration: line-through;
   opacity: 0.5;
 }
-
-.span{
-  font-size: 400%;
-}
-
 </style>

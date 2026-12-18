@@ -32,20 +32,19 @@ async function logout () {
 </script>
 
 <template>
-  <head> EVF-Studylife </head>
-
   <!-- NEU: Banner. bg-subtle-success = hellgrün, data-bs-theme="light" = im Banner gilt der helle Modus,
        damit Links und Logo dunkel und gut lesbar sind. rounded-4 = runde Ecken,
        p-5 = Innenabstand, mb-9 = Abstand nach unten, shadow-sm = leichter Schatten -->
   <header class="bg-subtle-success rounded-4 p-5 mb-9 shadow-sm" data-bs-theme="light">
     <div class="wrapper">
-      <HelloWorld msg="EVF-Studylife" />
-      <nav v-if="$route.path !== '/'">
+      <!-- großer Titel ist gleichzeitig der Link zur Startseite -->
+      <RouterLink to="/"><HelloWorld msg="EVF-Studylife" /></RouterLink>
+      <!-- div statt nav, weil eine nav nicht in einer nav stehen soll -->
+      <div v-if="$route.path !== '/'">
         <!-- NEU: bg-transparent statt bg-1, damit kein weißer Streifen über dem Banner liegt -->
         <nav class="navbar navbar-expand bg-transparent fg-2">
           <div class="container-fluid">
-            <RouterLink class="navbar-brand" to="/">EVF-Studylife</RouterLink>
-            <ul class="navbar-nav">
+            <ul class="navbar-nav  flex-wrap">
               <li class="nav-item"><RouterLink class="nav-link" active-class="active" to="/GList">Einkaufsliste</RouterLink></li>
               <li class="nav-item"><RouterLink class="nav-link" active-class="active" to="/Dashboard">Dashboard</RouterLink></li>
               <li class="nav-item"><RouterLink class="nav-link" active-class="active" to="/Stocklist">Vorratsliste</RouterLink></li>
@@ -56,10 +55,10 @@ async function logout () {
           </div>
         </nav>
 
-      </nav>
+      </div>
     </div>
 
-    <img alt="Vue logo" class="logo" src="@/assets/MainLogo.svg" width="200" height="150" />
+    <img alt="EVF-Studylife Logo" class="logo" src="@/assets/MainLogo.svg" width="200" height="150" />
   </header>
 
   <RouterView />
@@ -70,6 +69,7 @@ header {
   line-height: 1;
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   align-items: flex-start;
 }
 
@@ -78,6 +78,10 @@ nav,
 
 .logo {
   display: block;
+}
+
+.wrapper {
+  flex: 1;
 }
 
 </style>

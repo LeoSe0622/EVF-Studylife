@@ -43,7 +43,7 @@ describe('Einkaufsliste', () => {
 
     expect(wrapper.text()).not.toContain('Was hat der Einkauf gekostet?')   // vorher: noch nicht da
 
-    await wrapper.find('.btn-primary').trigger('click')        // Nutzer klickt "Einkauf abschließen"
+    await wrapper.find('.btn-success.w-100').trigger('click')        // Nutzer klickt "Einkauf abschließen"
     await flushPromises()
 
     expect(wrapper.text()).toContain('Was hat der Einkauf gekostet?')       // nachher: Kostenfeld sichtbar

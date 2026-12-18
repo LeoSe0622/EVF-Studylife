@@ -148,7 +148,3 @@ onUnmounted(() => clearInterval(interval))
     </div>
   </div>
 </template>
-
-<style scoped>
-
-</style>

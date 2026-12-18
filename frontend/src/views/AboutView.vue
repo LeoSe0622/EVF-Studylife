@@ -73,11 +73,11 @@ onMounted(async () => {
         <!-- linke Spalte: Budget. md:col-6 = ab Tablet halbe Breite -->
         <div class="md:col-6">
           <!-- fs-2xl = etwas größere Überschrift, mb-5 = Abstand nach unten -->
-          <div class="fs-2xl mb-5">Budget</div>
+          <h2 class="fs-2xl mb-5">Budget</h2>
 
           <!-- fs-3xl = große Zahl, px-12 = breiter, py-3 = Innenabstand oben/unten, rounded-7 = gleiche Rundung wie die Karten -->
           <div class="d-inline-block border rounded-7 px-12 py-3 fs-3xl fw-semibold">
-            {{ budget.toFixed(2) }}
+            {{ budget.toFixed(2) }} €
           </div>
 
           <!-- gap-5 = Abstand zwischen Feld und Button, mt-9 = Abstand nach oben -->
@@ -112,9 +112,7 @@ onMounted(async () => {
 .page {
   background-color: #121212;
   color: #ffffff;
-  font-family: Arial, sans-serif;
   min-height: 100vh;
-  padding: 20px;
   box-sizing: border-box;
 }
 </style>

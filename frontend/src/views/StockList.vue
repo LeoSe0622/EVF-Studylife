@@ -46,26 +46,29 @@ onMounted(((async () => {
 <template>
   <!-- data-bs-theme="dark" = Bootstrap-Elemente im dunklen Design -->
   <div class="page" data-bs-theme="dark">
-    <h1>Vorratsliste</h1>
+    <!-- container py-4 = gleiche Breite und Abstände wie auf den anderen Seiten -->
+    <div class="container py-4">
+      <h1>Vorratsliste</h1>
 
-    <!-- table-striped = jede zweite Zeile etwas heller -->
-    <table class="stock-table table table-striped">
-      <thead>
-      <tr>
-        <th>Artikel</th><th>Menge</th><th></th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr v-for="e in items" :key="e.id">
-        <td>{{ e.artikel.name }}</td>
-        <td>{{ e.menge }}</td>
-        <td>
-          <button class="btn btn-danger btn-sm" @click="eintragLoeschen(e.id)">Löschen</button>
-        </td>
-      </tr>
-      </tbody>
-    </table>
-    <RezeptVorschlag/>
+      <!-- table-striped = jede zweite Zeile etwas heller, mt-9 = Abstand nach oben wie im Dashboard -->
+      <table class="stock-table table table-striped mt-9">
+        <thead>
+        <tr>
+          <th>Artikel</th><th>Menge</th><th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr v-for="e in items" :key="e.id">
+          <td>{{ e.artikel.name }}</td>
+          <td>{{ e.menge }}</td>
+          <td>
+            <button class="btn btn-danger btn-sm" @click="eintragLoeschen(e.id)">Löschen</button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+      <RezeptVorschlag/>
+    </div>
   </div>
 </template>
 
@@ -73,14 +76,8 @@ onMounted(((async () => {
 .page {
   background-color: #121212;
   color: #ffffff;
-  font-family: Arial, sans-serif;
   min-height: 100vh;
-  padding: 20px;
   box-sizing: border-box;
-}
-h1 {
-  font-size: 3em;
-  margin: 0 0 30px 0;
 }
 .stock-table {
   width: 100%;

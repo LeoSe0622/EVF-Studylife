@@ -21,7 +21,7 @@ Da du jeden Monat ein Buget festlegst, kannst du genau im Auge behalten wieviel 
 2. Was du auf der **Einkaufsliste** abhakst, landet nach dem Einkauf automatisch in deiner **Vorratsliste**, und was der Einkauf gekostet hat, wird von deinem Budget abgezogen.
 3. Aus deinem Vorrat schlägt dir die App **Rezepte** vor. Der **Fokusmode** ist dein Bereich zum Lernen und steht für sich.
 
-Live Seite: https://evf-studylife-1.onrender.com/Fokus
+Live Seite: https://evf-studylife-1.onrender.com/
 
 Einloggen oder am Anfang einen neuen Account erstellen. Wenn man keinen Passkey einrichten möchte einfach diesen Schritt überspringen.
 

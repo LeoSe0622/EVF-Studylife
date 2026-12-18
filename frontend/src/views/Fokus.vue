@@ -21,9 +21,7 @@ import Timer from '@/components/Timer.vue'
 .page {
   background-color: #121212;
   color: #ffffff;
-  font-family: Arial, sans-serif;
   min-height: 100vh;
-  padding: 20px;
   box-sizing: border-box;
 }
 </style>
