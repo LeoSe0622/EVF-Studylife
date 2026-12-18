@@ -14,7 +14,7 @@ Durch eine Einkaufsliste, mit einer enschließenden einpflege in deine Digitale 
 Da du jeden Monat ein Buget festlegst, kannst du genau im Auge behalten wieviel Geld du noch hast.
 
 
-![So funktioniert EVF-Studylife](docs/aufbau.png)
+![So funktioniert EVF-Studylife](docs/aufbau.drawio.png)
 
 **Das Prinzip in drei Sätzen:**
 1. Du legst im **Dashboard** fest, wie viel Geld du diesen Monat hast.
