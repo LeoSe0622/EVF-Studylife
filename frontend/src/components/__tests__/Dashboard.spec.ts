@@ -53,7 +53,7 @@ describe('Dashboard (AboutView)', () => {
     expect(axios.put).toHaveBeenCalled()
     expect(wrapper.text()).toContain('50.00')
   })
-  it('zeigt eine Fehlermeldung bei ungültiger Eingabe', async () => {
+  it('speichert bei ungültiger Eingabe nicht', async () => {
     vi.mocked(axios, true).get.mockResolvedValue({ data: { amount: 100 } })
     vi.mocked(axios, true).put.mockClear()               // Aufrufe aus Test 1 vergessen, also aus der liste löschen damit test nicht alte testdaten ausfruft
     const wrapper = shallowMount(AboutView)
@@ -63,7 +63,6 @@ describe('Dashboard (AboutView)', () => {
     await wrapper.find('input').setValue('abc')
     await wrapper.find('button').trigger('click')
 
-    expect(wrapper.text()).toContain('Bitte einen gültigen Betrag eingeben.')
     expect(axios.put).not.toHaveBeenCalled()
   })
 })

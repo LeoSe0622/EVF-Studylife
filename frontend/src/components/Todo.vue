@@ -71,15 +71,15 @@ onMounted(async () => {
     <h1>To-Dos</h1>
 
     <div class="d-flex gap-2 mb-3">
-      <input v-model="neuesTodo" class="form-control" placeholder="Neue Aufgabe" @keyup.enter="addTodo()" />
-      <button class="btn btn-success" @click="addTodo()">Hinzufügen</button>
+      <input v-model="neuesTodo" maxlength="255" class="form-control" placeholder="Neue Aufgabe" @keyup.enter="addTodo()" />
+      <button class="btn btn-solid theme-success" @click="addTodo()">Hinzufügen</button>
     </div>
 
     <!-- list-group = Liste mit Linien zwischen den Einträgen -->
     <ul class="list-group">
       <li v-for="t in todos" :key="t.id" class="list-group-item d-flex align-items-center gap-3">
         <!-- runder Haken zum Abhaken -->
-        <input type="checkbox" class="form-check-input rounded-circle mt-0" :checked="t.erledigt" @click="abhaken(t.id)" />
+        <input type="checkbox" class="check rounded-circle mt-0" :checked="t.erledigt" @click="abhaken(t.id)" />
         <!-- erledigte Einträge durchgestrichen und blasser -->
         <span class="flex-grow-1" :class="{ 'text-decoration-line-through opacity-50': t.erledigt }">{{ t.text }}</span>
         <!-- btn-close = kleines X zum Löschen -->

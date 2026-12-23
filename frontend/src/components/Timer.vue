@@ -116,35 +116,35 @@ onUnmounted(() => clearInterval(interval))
     <!-- NEU: rounded-circle = Kreis, 260px damit die größere Zeit hineinpasst -->
     <div class="rounded-circle border border-4 d-flex flex-column align-items-center justify-content-center" style="width: 260px; height: 260px">
       <!-- NEU: fs-lg = "Timer" etwas größer -->
-      <span class="text-secondary fs-lg">Timer</span>
+      <span class="fg-3 fs-lg">Timer</span>
       <!-- NEU: fs-5xl = sehr große Zeitanzeige -->
       <span class="fs-5xl fw-bold">{{ display }}</span>
     </div>
 
     <div class="d-flex gap-2">
-      <button class="btn btn-success" @click="toggle()">{{ running ? 'Pause' : 'Start' }}</button>
-      <button class="btn btn-secondary" @click="reset()">Reset</button>
+      <button class="btn btn-solid theme-success" @click="toggle()">{{ running ? 'Pause' : 'Start' }}</button>
+      <button class="btn btn-solid theme-secondary" @click="reset()">Reset</button>
     </div>
 
     <!-- gespeicherte Timer zum Auswählen -->
     <div class="d-flex flex-wrap justify-content-center gap-2" style="max-width: 260px">
       <div v-for="t in timerListe" :key="t.id" class="btn-group btn-group-sm">
         <button
-          class="btn"
-          :class="startSekunden === t.minuten * 60 ? 'btn-success' : 'btn-outline-success'"
+          class="btn theme-success"
+          :class="startSekunden === t.minuten * 60 ? 'btn-solid' : 'btn-outline'"
           :disabled="running"
           @click="timerWaehlen(t)"
         >
           {{ t.minuten }} Min
         </button>
-        <button class="btn btn-outline-secondary" :disabled="running" @click="timerLoeschen(t.id)">×</button>
+        <button class="btn btn-outline theme-secondary" :disabled="running" @click="timerLoeschen(t.id)">×</button>
       </div>
     </div>
 
     <!-- neuen Timer anlegen -->
     <div class="d-flex gap-2" style="max-width: 260px">
       <input v-model.number="neueMinuten" type="number" min="1" class="form-control form-control-sm" placeholder="Minuten" style="width: 100px" @keyup.enter="timerHinzufuegen()" />
-      <button class="btn btn-sm btn-success" @click="timerHinzufuegen()">+</button>
+      <button class="btn btn-sm btn-solid theme-success" @click="timerHinzufuegen()">+</button>
     </div>
   </div>
 </template>

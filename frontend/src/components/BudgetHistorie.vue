@@ -42,7 +42,7 @@ onMounted(async () => {
   <div>
     <!-- fs-2xl = gleich groß wie die Überschrift "Budget" -->
     <h2 class="fs-2xl mb-5">Historie</h2>
-    <p v-if="historie.length === 0" class="text-muted">Noch keine Abzüge.</p>
+    <p v-if="historie.length === 0" class="fg-3">Noch keine Abzüge.</p>
 
     <!-- list-group = Liste mit Linien zwischen den Einträgen -->
     <ul v-else class="list-group">
@@ -52,8 +52,8 @@ onMounted(async () => {
         class="list-group-item d-flex justify-content-between align-items-center"
       >
         <div>
-          <div class="text-danger fw-semibold">− {{ h.betrag.toFixed(2) }} €</div>
-          <small class="text-muted">{{ formatDatum(h.datum) }}</small>
+          <div class="fg-danger fw-semibold">− {{ h.betrag.toFixed(2) }} €</div>
+          <small class="fg-3">{{ formatDatum(h.datum) }}</small>
         </div>
         <span class="badge bg-secondary">Rest: {{ h.restBudget.toFixed(2) }} €</span>
       </li>

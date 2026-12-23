@@ -18,7 +18,7 @@ describe('Timer', () => {
     const wrapper = shallowMount(Timer)
     await flushPromises()
 
-    const startButton = wrapper.find('.btn-success')   // Start/Pause-Button (erster .btn-success)
+    const startButton = wrapper.find('.theme-success')   // Start/Pause-Button (erster .btn-success)
     expect(startButton.text()).toBe('Start')
 
     await startButton.trigger('click')
@@ -34,12 +34,12 @@ describe('Timer', () => {
 
     vi.useFakeTimers()   // ab jetzt steuern wir die Zeit selbst
 
-    await wrapper.find('.btn-success').trigger('click')   // Start
+    await wrapper.find('.theme-success').trigger('click')   // Start
     vi.advanceTimersByTime(3000)                          // 3 Sekunden vorspulen
     await nextTick()                                      // Vue die Anzeige neu zeichnen lassen
     expect(wrapper.text()).toContain('24:57')
 
-    await wrapper.find('.btn-secondary').trigger('click')   // Reset
+    await wrapper.find('.theme-secondary').trigger('click')   // Reset
     expect(wrapper.text()).toContain('25:00')
 
     vi.useRealTimers()   // echte Zeit zurück für die anderen Tests

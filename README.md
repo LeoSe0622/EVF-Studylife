@@ -1,18 +1,17 @@
-# Webtech
+# EVF-Studylife
 
 ## Welches Problem löst unser Projekt?
 
-Reicht dein geld nicht bis Monatsende?
+Reicht dein Geld nicht bis zum Monatsende?
 
-Schwierigkeiten dein Buget einzuhalten?
+Hast du Schwierigkeiten, dein Budget einzuhalten?
 
-Du hast keine Ahnung was in deinem Kühlschrank ist?
+Hast du keine Ahnung, was in deinem Kühlschrank ist?
 
 
-### genau bei diesen Problemen sorgt EVF-Studylife für abhilfe!
-Durch eine Einkaufsliste, mit einer enschließenden einpflege in deine Digitale Vorratskammer, verlierst du weder den überblick was du einkaufen musst noch was du in deinem Vorrat hast.
-Da du jeden Monat ein Buget festlegst, kannst du genau im Auge behalten wieviel Geld du noch hast.
-
+### Genau bei diesen Problemen schafft EVF-Studylife Abhilfe!
+Du schreibst eine Einkaufsliste, und nach dem Einkauf landen die Artikel in deiner digitalen Vorratskammer. So verlierst du weder den Überblick darüber, was du einkaufen musst, noch darüber, was du im Vorrat hast.
+Da du jeden Monat ein Budget festlegst, kannst du genau im Auge behalten, wie viel Geld du noch hast.
 
 ![So funktioniert EVF-Studylife](docs/aufbau.drawio.png)
 

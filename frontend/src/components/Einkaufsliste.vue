@@ -16,6 +16,7 @@ const email = ref('')   // E-Mail des eingeloggten Nutzers, wird in onMounted ge
 
 const neuerArtikel = ref('')
 const menge = ref(1)
+const error = ref('')
 
 //ref damit sich ändern kann, Array zum speichern der abgehackten ids
 const gekauft = ref<number[]>([])   // IDs der abgehakten Einträge
@@ -35,16 +36,24 @@ function requestArtikel(): void {
 }
 
 function addArtikel(): void{
+
+  error.value = ''   // alte Meldung entfernen
+
+  // ohne Namen nichts speichern
+  if (neuerArtikel.value.trim() === '') {
+    error.value = 'Bitte einen gültigen Namen eingeben.'
+    return
+  }
+  // Menge muss mindestens 1 sein
+  if (menge.value < 1) {
+    error.value = 'Bitte einen gültigen Betrag eingeben.'
+    return
+  }
+
   axios
     .post(`${baseUrl}/einkaufsliste`,  { name: neuerArtikel.value, menge: menge.value, owner: email.value })
     .then((respone) => {items.value.push(respone.data)
       neuerArtikel.value= ''})
-    .catch((error) => console.log(error))
-}
-function abhaken(id: number): void {
-  axios
-    .put(`${baseUrl}/eintrag/${id}/abhaken`)
-    .then(() => requestArtikel())
     .catch((error) => console.log(error))
 }
 
@@ -62,6 +71,12 @@ function einkaufAbschließen(): void{
 }
 
 function kostenAbziehen(): void {
+ error.value = ''   // alte Meldung entfernen
+  // Betrag muss größer als 0 sein, sonst lehnt das Backend ihn ab
+  if (kosten.value <= 0) {
+    error.value = "Kosten müssen größer null sein!"
+    return
+  }
   axios
     .put(`${baseUrl}/api/budget/ausgabe`, { amount: kosten.value, owner: email.value })
     .then(() => {
@@ -131,30 +146,32 @@ onMounted(async () => {
 
             <!-- input-group = Felder und Button in einer Zeile -->
             <div class="input-group mb-3">
-              <input v-model="neuerArtikel" class="form-control" placeholder="Artikelname" />
+              <input v-model="neuerArtikel" maxlength="255" class="form-control" placeholder="Artikelname" />
               <input v-model.number="menge" type="number" class="form-control" style="max-width: 80px" />
-              <button class="btn btn-success" @click="addArtikel()">Hinzufügen</button>
+              <button class="btn btn-solid theme-success" @click="addArtikel()">Hinzufügen</button>
+              <p v-if="error" class="text-danger text-start mt-2">{{ error }}</p>
             </div>
 
             <!-- list-group = Liste mit Linien zwischen den Einträgen -->
             <ul class="list-group mb-3">
               <li v-for="e in items" :key="e.id" class="list-group-item d-flex align-items-center gap-2">
-                <input type="checkbox" :value="e.id" v-model="gekauft" class="form-check-input mt-0" /> <!-- in die const binden-->
+                <input type="checkbox" :value="e.id" v-model="gekauft" class="check mt-0" /> <!-- in die const binden-->
                 <span>{{ e.menge }}× {{ e.artikel.name }}</span> <!-- span um zu sagen was durchgestrichen werden soll-->
-                <button class="btn btn-sm btn-warning" @click="alsFavorit(e.artikel.name, e.menge)">★</button>
+                <button class="btn btn-sm btn-solid theme-warning" @click="alsFavorit(e.artikel.name, e.menge)">★</button>
               </li>
             </ul>
 
             <!-- um einkauf abzuschließen-->
             <!-- w-100 = Button über die ganze Breite -->
-            <button class="btn btn-success w-100" @click="einkaufAbschließen()">Einkauf abschließen</button>
+            <button class="btn btn-solid theme-success w-100" @click="einkaufAbschließen()">Einkauf abschließen</button>
 
             <!-- erscheint erst nach dem Abschließen -->
             <div v-if="zeigeKosten" class="mt-4">
               <p class="mb-2">Was hat der Einkauf gekostet?</p>
               <div class="input-group">
                 <input v-model.number="kosten" type="number" class="form-control" />
-                <button class="btn btn-success" @click="kostenAbziehen()">Abziehen</button>
+                <button class="btn btn-solid theme-success" @click="kostenAbziehen()">Abziehen</button>
+                <p v-if="error" class="text-danger text-start mt-2">{{ error }}</p>
               </div>
             </div>
 
@@ -168,10 +185,10 @@ onMounted(async () => {
         <h2 class="fs-2xl mb-5">Favoriten</h2>
         <div class="mb-3">
           <span v-for="f in favoriten" :key="f.id" class="me-2">
-            <button class="btn btn-outline-success" @click="favoritEinfuegen(f.artikel.name, f.menge)">
+            <button class="btn btn-outline theme-success" @click="favoritEinfuegen(f.artikel.name, f.menge)">
               {{ f.menge }}× {{ f.artikel.name }}
             </button>
-            <button class="btn btn-sm btn-outline-danger" @click="favoritLoeschen(f.id)">×</button>
+            <button class="btn btn-sm btn-outline theme-danger" @click="favoritLoeschen(f.id)">×</button>
           </span>
         </div>
       </div>

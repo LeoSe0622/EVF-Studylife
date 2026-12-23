@@ -50,7 +50,7 @@ onMounted(async () => {
       placeholder="Wunsch (optional), z. B. vegetarisch, unter 30 Minuten"
     />
 
-    <button class="btn btn-success" @click="rezeptVorschlagen()" :disabled="laedt">
+    <button class="btn btn-solid theme-success" @click="rezeptVorschlagen()" :disabled="laedt">
       {{ laedt ? 'Rezept wird erstellt…' : 'Rezept vorschlagen' }}
     </button>
 

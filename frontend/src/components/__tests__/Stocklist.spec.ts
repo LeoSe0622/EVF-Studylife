@@ -34,7 +34,7 @@ describe('StockList', () => {
     const wrapper = shallowMount(StockList)
     await flushPromises()
 
-    await wrapper.find('.btn-danger').trigger('click')   // Nutzer klickt "Löschen"
+    await wrapper.find('.theme-danger').trigger('click')   // Nutzer klickt "Löschen"
     await flushPromises()
 
     // delete wurde mit der richtigen id in der URL aufgerufen

@@ -62,7 +62,7 @@ onMounted(((async () => {
           <td>{{ e.artikel.name }}</td>
           <td>{{ e.menge }}</td>
           <td>
-            <button class="btn btn-danger btn-sm" @click="eintragLoeschen(e.id)">Löschen</button>
+            <button class="btn btn-solid theme-danger btn-sm" @click="eintragLoeschen(e.id)">Löschen</button>
           </td>
         </tr>
         </tbody>

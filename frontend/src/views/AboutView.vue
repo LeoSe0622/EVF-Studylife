@@ -91,10 +91,8 @@ onMounted(async () => {
               placeholder="Neues Budget"
               @keyup.enter="saveBudget"
             />
-            <button class="btn btn-success btn-lg" @click="saveBudget">Speichern</button>
+            <button class="btn btn-solid theme-success btn-lg" @click="saveBudget">Speichern</button>
           </div>
-
-          <p v-if="error" class="text-danger text-start mt-2">{{ error }}</p>
         </div>
 
         <!-- rechte Spalte: Historie, steckt in components/BudgetHistorie.vue -->

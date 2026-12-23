@@ -63,6 +63,6 @@ public class ListenEintragEService {
     public ListenEintragE favoritHinzufuegen(String name, int menge, String owner) {
         ArtikelE artikel = artikelRepo.save(new ArtikelE(name));
         ListenEintragE eintrag = new ListenEintragE(artikel, menge, "FAVORIT", owner);
-        return (ListenEintragE) repo.save(eintrag);
+        return repo.save(eintrag);
     }
 }

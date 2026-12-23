@@ -28,7 +28,7 @@ describe('Einkaufsliste', () => {
     await flushPromises()
 
     await wrapper.find('input').setValue('Milch')              // Nutzer tippt den Artikelnamen
-    await wrapper.find('.btn-success').trigger('click')        // Nutzer klickt "Hinzufügen"
+    await wrapper.find('.theme-success').trigger('click')        // Nutzer klickt "Hinzufügen"
     await flushPromises()
 
     expect(axios.post).toHaveBeenCalled()
@@ -43,7 +43,7 @@ describe('Einkaufsliste', () => {
 
     expect(wrapper.text()).not.toContain('Was hat der Einkauf gekostet?')   // vorher: noch nicht da
 
-    await wrapper.find('.btn-success.w-100').trigger('click')        // Nutzer klickt "Einkauf abschließen"
+    await wrapper.find('.theme-success.w-100').trigger('click')        // Nutzer klickt "Einkauf abschließen"
     await flushPromises()
 
     expect(wrapper.text()).toContain('Was hat der Einkauf gekostet?')       // nachher: Kostenfeld sichtbar
