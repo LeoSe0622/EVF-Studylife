@@ -16,7 +16,8 @@ const email = ref('')   // E-Mail des eingeloggten Nutzers, wird in onMounted ge
 
 const neuerArtikel = ref('')
 const menge = ref(1)
-const error = ref('')
+const error = ref('')         // Fehlermeldung beim Hinzufügen
+const kostenError = ref('')   // Fehlermeldung bei den Kosten
 
 //ref damit sich ändern kann, Array zum speichern der abgehackten ids
 const gekauft = ref<number[]>([])   // IDs der abgehakten Einträge
@@ -71,10 +72,10 @@ function einkaufAbschließen(): void{
 }
 
 function kostenAbziehen(): void {
- error.value = ''   // alte Meldung entfernen
+  kostenError.value = ''   // alte Meldung entfernen
   // Betrag muss größer als 0 sein, sonst lehnt das Backend ihn ab
   if (kosten.value <= 0) {
-    error.value = "Kosten müssen größer null sein!"
+    kostenError.value ="Kosten müssen größer null sein!"
     return
   }
   axios
@@ -119,6 +120,15 @@ function favoritLoeschen(id: number): void {
     .catch((error) => console.log(error))
 }
 
+// Eintrag löschen und danach die Liste neu laden
+function eintragLoeschen(id: number): void {
+  gekauft.value = []   // Haken zurücksetzen, damit kein gelöschter Eintrag abgehakt bleibt
+  axios
+    .delete(`${baseUrl}/eintrag/${id}`)
+    .then(() => requestArtikel())
+    .catch((error) => console.log(error))
+}
+
 // Liste automatisch laden, sobald die Komponente angezeigt wird
 onMounted(async () => {
   const userClaims = await $auth.getUser()
@@ -149,8 +159,9 @@ onMounted(async () => {
               <input v-model="neuerArtikel" maxlength="255" class="form-control" placeholder="Artikelname" />
               <input v-model.number="menge" type="number" class="form-control" style="max-width: 80px" />
               <button class="btn btn-solid theme-success" @click="addArtikel()">Hinzufügen</button>
-              <p v-if="error" class="text-danger text-start mt-2">{{ error }}</p>
             </div>
+            <!-- fg-danger = rote Schrift -->
+            <p v-if="error" class="fg-danger">{{ error }}</p>
 
             <!-- list-group = Liste mit Linien zwischen den Einträgen -->
             <ul class="list-group mb-3">
@@ -158,6 +169,7 @@ onMounted(async () => {
                 <input type="checkbox" :value="e.id" v-model="gekauft" class="check mt-0" /> <!-- in die const binden-->
                 <span>{{ e.menge }}× {{ e.artikel.name }}</span> <!-- span um zu sagen was durchgestrichen werden soll-->
                 <button class="btn btn-sm btn-solid theme-warning" @click="alsFavorit(e.artikel.name, e.menge)">★</button>
+                <button class="btn btn-sm btn-outline theme-danger" @click="eintragLoeschen(e.id)">×</button>
               </li>
             </ul>
 
@@ -171,8 +183,8 @@ onMounted(async () => {
               <div class="input-group">
                 <input v-model.number="kosten" type="number" class="form-control" />
                 <button class="btn btn-solid theme-success" @click="kostenAbziehen()">Abziehen</button>
-                <p v-if="error" class="text-danger text-start mt-2">{{ error }}</p>
               </div>
+              <p v-if="kostenError" class="fg-danger mt-2">{{ kostenError }}</p>
             </div>
 
           </div>
