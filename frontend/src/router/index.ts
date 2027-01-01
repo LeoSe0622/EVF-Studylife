@@ -3,7 +3,7 @@ import HomeView from '../views/HomeView.vue'
 import { LoginCallback,navigationGuard } from '@okta/okta-vue'
 import LoginView from '../views/Login.vue'
 
-
+//
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -46,6 +46,7 @@ const router = createRouter({
       component: LoginView
     },
     {
+      //schließt die authentisierung ab und schickt einen zu er Seite zurück die man eigentlich aufrufen wollte
       path: '/login/callback',
       component: LoginCallback
     },

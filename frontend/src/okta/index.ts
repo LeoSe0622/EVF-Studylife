@@ -15,7 +15,7 @@ const oktaSignIn = new OktaSignIn({
     pkce: true,
     issuer: import.meta.env.VITE_OKTA_DOMAIN + '/oauth2/default',
     display: 'page',
-    scopes: ['openid', 'profile', 'email']
+    scopes: ['openid', 'email']
   }
 })
 
@@ -23,7 +23,7 @@ const oktaAuth = new OktaAuth({
   issuer: import.meta.env.VITE_OKTA_DOMAIN + '/oauth2/default',
   clientId: import.meta.env.VITE_OKTA_CLIENT_ID,
   redirectUri: import.meta.env.VITE_FRONTEND_BASE_URL + '/login/callback',
-  scopes: ['openid', 'profile', 'email']
+  scopes: ['openid', 'email']
 })
 
 export { oktaAuth, oktaSignIn }

@@ -46,3 +46,9 @@ Alle Bereiche außer der Startseite brauchen einen Login. Bist du nicht angemeld
 3. **Einkaufsliste schreiben:** Artikelname und Menge eingeben, **Hinzufügen**.
 4. **Einkaufen:** Im Laden die gekauften Artikel abhaken, danach **Einkauf abschließen** und eintragen, was du bezahlt hast, dann **Abziehen**.
 5. **Kochen:** In der Vorratsliste siehst du jetzt deine Einkäufe und kannst dir ein Rezept vorschlagen lassen.
+
+## Entwicklung und KI - Hinweise
+
+Im allgemeinen gilt: KI wie Claude von Anthropic hat uns in diesem Projekt unterstützt, dabei vorallem beim der Fehlerbehebung und beim Einstieg in neue Entwicklungsschritte.
+
+An einigen stellen mehr als an anderen, diese (mehr Hilfe) sind an geeigneter Stelle direkt im Code markiert.

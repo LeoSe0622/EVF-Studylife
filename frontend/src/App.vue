@@ -43,10 +43,10 @@ async function logout () {
         <nav class="navbar navbar-expand bg-transparent fg-2">
           <div class="container-fluid">
             <ul class="navbar-nav  flex-wrap">
-              <li class="nav-item"><RouterLink class="nav-link" active-class="active" to="/GList">Einkaufsliste</RouterLink></li>
-              <li class="nav-item"><RouterLink class="nav-link" active-class="active" to="/Dashboard">Dashboard</RouterLink></li>
-              <li class="nav-item"><RouterLink class="nav-link" active-class="active" to="/Stocklist">Vorratsliste</RouterLink></li>
-              <li class="nav-item"><RouterLink class="nav-link" active-class="active" to="/Fokus">Fokusmode</RouterLink></li>
+              <li class="nav-item"><RouterLink class="nav-link"  to="/GList">Einkaufsliste</RouterLink></li>
+              <li class="nav-item"><RouterLink class="nav-link"  to="/Dashboard">Dashboard</RouterLink></li>
+              <li class="nav-item"><RouterLink class="nav-link"  to="/Stocklist">Vorratsliste</RouterLink></li>
+              <li class="nav-item"><RouterLink class="nav-link"  to="/Fokus">Fokusmode</RouterLink></li>
               <li class="nav-item" v-if="!authenticated"><RouterLink class="nav-link" to="/login">Login</RouterLink></li>
               <li class="nav-item" v-else><a class="nav-link" href="#" @click.prevent="logout">Logout</a></li>
             </ul>
@@ -64,21 +64,12 @@ async function logout () {
 
 <style scoped>
 header {
-  line-height: 1;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  display: flex; /* nav und logo nebeneinander */
+  flex-wrap: wrap; /* wenn nicht beiden nebeneinander geht dann untereinander */
+  align-items: flex-start; /* regelt höhe der objekte */
 }
 
-nav,
-
-
-.logo {
-  display: block;
-}
-
-.wrapper {
+.wrapper {    /* nimmt allen platz ein außer den den das logo bruacht */
   flex: 1;
 }
 
