@@ -6,7 +6,7 @@ import axios from 'axios'
 import AboutView from "@/views/AboutView.vue";
 
 
-
+//KI-Hinweis: Für das erstellen dieser Tests wurde verstärkt KI verwendet
 // Erst Bugethistorie dann Aboutview selbst
 
 

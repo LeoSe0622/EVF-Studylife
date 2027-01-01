@@ -5,6 +5,7 @@ import com.google.genai.Client;
 import com.google.genai.types.GenerateContentResponse;
 import org.springframework.beans.factory.annotation.Value;
 
+//KI-Hinweis: für das erstellen dieser Klasse sowie dem generellen implementieren der API wurde verstärkt KI verwendet.
 @Service
 public class GeminiService {
     // Verbindung zu Gemini, wird einmal beim Start erstellt

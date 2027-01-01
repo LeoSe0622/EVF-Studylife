@@ -3,7 +3,7 @@ import { shallowMount,flushPromises } from '@vue/test-utils'
 import GroßList from '@/views/GroßList.vue'
 import Einkaufsliste from '@/components/Einkaufsliste.vue'
 import axios from 'axios'
-
+//KI-Hinweis: Für das erstellen dieser Tests wurde verstärkt KI verwendet
 // axios mocken wie beim Prof (DynamicForm.spec.ts)
 vi.mock('axios')
 

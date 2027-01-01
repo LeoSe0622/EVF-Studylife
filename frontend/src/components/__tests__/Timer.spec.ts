@@ -4,6 +4,7 @@ import { nextTick } from 'vue'
 import axios from 'axios'
 import Timer from '@/components/Timer.vue'
 
+//KI-Hinweis: Für das erstellen dieser Tests wurde verstärkt KI verwendet
 // axios mocken wie beim Prof (DynamicForm.spec.ts)
 vi.mock('axios')
 

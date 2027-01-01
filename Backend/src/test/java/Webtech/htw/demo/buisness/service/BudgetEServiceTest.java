@@ -86,9 +86,10 @@ class BudgetEServiceTest {
 
     @Test
     void saveMitNullIstErlaubt() {
-        // Vorbereiten
-        doReturn(Optional.of(budgetMit(50.0))).when(repo).findById("demo@test.de");
-        doAnswer(aufruf -> aufruf.getArgument(0)).when(repo).save(any(Budget.class));
+        // Vorbereiten: Es gibt schon ein Budget mit 50 €
+        Budget vorhanden = budgetMit(50.0);
+        doReturn(Optional.of(vorhanden)).when(repo).findById("demo@test.de");
+        doReturn(vorhanden).when(repo).save(vorhanden);
 
         // Ausführen
         Budget budget = service.save(0, "demo@test.de");
@@ -132,9 +133,10 @@ class BudgetEServiceTest {
 
     @Test
     void einkaufDarfBudgetNegativMachen() {
-        // Vorbereiten
-        doReturn(Optional.of(budgetMit(10.0))).when(repo).findById("demo@test.de");
-        doAnswer(aufruf -> aufruf.getArgument(0)).when(repo).save(any(Budget.class));
+        // Vorbereiten: Es gibt schon ein Budget mit 10 €
+        Budget vorhanden = budgetMit(10.0);
+        doReturn(Optional.of(vorhanden)).when(repo).findById("demo@test.de");
+        doReturn(vorhanden).when(repo).save(vorhanden);
 
         // Ausführen
         Budget budget = service.einkauf(25.0, "demo@test.de");

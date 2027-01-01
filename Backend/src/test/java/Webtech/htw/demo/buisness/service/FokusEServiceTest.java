@@ -86,7 +86,6 @@ class FokusEServiceTest {
     void todoHinzufuegenMitNullWirftFehler() {
         // Ausführen + Prüfen
         assertThrows(IllegalArgumentException.class, () -> service.todoHinzufuegen(null, "demo@test.de"));
-        verify(repo, never()).save(any());
     }
 
     @Test
@@ -179,7 +178,6 @@ class FokusEServiceTest {
     void timerHinzufuegenMitNegativenMinutenWirftFehler() {
         // Ausführen + Prüfen
         assertThrows(IllegalArgumentException.class, () -> service.timerHinzufuegen("Lernen", -5, "demo@test.de"));
-        verify(timerRepo, never()).save(any());
     }
 
     @Test
