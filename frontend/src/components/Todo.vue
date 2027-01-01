@@ -59,8 +59,10 @@ function todoLoeschen(id: number): void {
 
 // Erst die E-Mail von Okta holen, dann To-Dos laden (wie im DynamicForm.vue vom Prof)
 onMounted(async () => {
-  const userClaims = await $auth.getUser()
-  email.value = userClaims.email ? userClaims.email.toString() : ''
+  const user = await $auth.getUser()   // warten, bis Okta den Nutzer liefert
+  if (user.email) {                    // nur wenn es eine E-Mail gibt
+    email.value = user.email
+  }
   requestTodos()
 })
 </script>

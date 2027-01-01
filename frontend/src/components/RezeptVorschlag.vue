@@ -24,16 +24,23 @@ function rezeptVorschlagen(): void {
     .then((response) => (rezept.value = response.data.text))
     .catch((error) => {
       console.log(error)
-      // Bei 503 schickt das Backend eine verständliche Meldung im Feld "text"
-      fehler.value = error.response?.data?.text ?? 'Das Backend ist nicht erreichbar.'
+      if (error.response) {
+        // Backend hat geantwortet
+        fehler.value = error.response.data.text
+      } else {
+        // gar keine Antwort bekommen
+        fehler.value = 'Das Backend ist nicht erreichbar.'
+      }
     })
     .finally(() => (laedt.value = false))
 }
 
 // E-Mail von Okta holen, damit der Rezeptvorschlag zum richtigen Nutzer gehört
 onMounted(async () => {
-  const userClaims = await $auth.getUser()
-  email.value = userClaims.email ? userClaims.email.toString() : ''
+  const user = await $auth.getUser()   // warten, bis Okta den Nutzer liefert
+  if (user.email) {                    // nur wenn es eine E-Mail gibt
+    email.value = user.email
+  }
 })
 </script>
 
@@ -50,8 +57,9 @@ onMounted(async () => {
       placeholder="Wunsch (optional), z. B. vegetarisch, unter 30 Minuten"
     />
 
-    <button class="btn btn-solid theme-success" @click="rezeptVorschlagen()" :disabled="laedt">
-      {{ laedt ? 'Rezept wird erstellt…' : 'Rezept vorschlagen' }}
+    <button class="btn btn-solid theme-success" @click="rezeptVorschlagen()">
+      <span v-if="laedt">Rezept wird erstellt…</span>
+      <span v-else>Rezept vorschlagen</span>
     </button>
 
     <p v-if="fehler" class="fehler">{{ fehler }}</p>

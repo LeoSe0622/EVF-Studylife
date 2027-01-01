@@ -36,8 +36,10 @@ function eintragLoeschen(id: number): void {
 
 // Liste automatisch laden, sobald die Komponente angezeigt wird
 onMounted(((async () => {
-  const userClaims = await $auth.getUser()
-  email.value = userClaims.email ? userClaims.email.toString() : ''
+  const user = await $auth.getUser()   // warten, bis Okta den Nutzer liefert
+  if (user.email) {                    // nur wenn es eine E-Mail gibt
+    email.value = user.email
+  }
   requestArtikel()
 })))
 

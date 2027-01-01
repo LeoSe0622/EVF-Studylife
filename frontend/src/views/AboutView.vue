@@ -34,7 +34,7 @@ function saveBudget(): void {
   // Komma als Dezimaltrenner erlauben ("12,50" -> 12.5)
   const amount = Number(input.value.replace(',', '.'))
 
-  if (input.value.trim() === '' || !Number.isFinite(amount) || amount < 0) {
+  if (input.value.trim() === '' || isNaN(amount) || amount < 0) {
     error.value = 'Bitte einen gültigen Betrag eingeben.'
     return
   }
@@ -54,8 +54,10 @@ function saveBudget(): void {
 // Erst die E-Mail von Okta holen, dann Budget laden (wie im DynamicForm.vue vom Prof)
 // Die Historie lädt sich jetzt selbst in BudgetHistorie.vue
 onMounted(async () => {
-  const userClaims = await $auth.getUser()
-  email.value = userClaims.email ? userClaims.email.toString() : ''
+  const user = await $auth.getUser()   // warten, bis Okta den Nutzer liefert
+  if (user.email) {                    // nur wenn es eine E-Mail gibt
+    email.value = user.email
+  }
   requestBudget()
 })
 </script>

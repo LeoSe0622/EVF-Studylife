@@ -9,9 +9,6 @@ import { oktaAuth } from './okta'
 //const app = createApp(App)
 const app = createApp(App)
 
-
-
-
 app.use(OktaVue, {
   oktaAuth,
   onAuthRequired: () => {

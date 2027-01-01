@@ -11,6 +11,7 @@ const $auth = useAuth()
 const $route = useRoute()
 const authenticated = ref(false)
 
+//KI-Hinweis: Für die Einbundung von Okata wurde KI verwendet um es sinnvoll und sicher einzubinden.
 // fragt Okta, ob gerade jemand eingeloggt ist, und speichert das Ergebnis
 async function isAuthenticated () {
   authenticated.value = await $auth.isAuthenticated()
@@ -21,8 +22,6 @@ watch(() => $route.path, isAuthenticated)
 
 onMounted(async () => {
   await isAuthenticated()
-  // bei jeder Änderung des Login-Zustands (Login, Logout, Token abgelaufen) neu prüfen
-  $auth.authStateManager.subscribe(isAuthenticated)
 })
 
 async function logout () {

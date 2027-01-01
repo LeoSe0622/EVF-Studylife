@@ -101,8 +101,10 @@ function timerLoeschen(id: number): void {
 
 // Erst die E-Mail von Okta holen, dann To-Dos und Timer laden (wie im DynamicForm.vue vom Prof)
 onMounted(async () => {
-  const userClaims = await $auth.getUser()
-  email.value = userClaims.email ? userClaims.email.toString() : ''
+  const user = await $auth.getUser()
+  if (user.email) {                    // nur wenn es eine E-Mail gibt
+    email.value = user.email
+  }
   requestTimer()
 })
 
@@ -122,7 +124,10 @@ onUnmounted(() => clearInterval(interval))
     </div>
 
     <div class="d-flex gap-2">
-      <button class="btn btn-solid theme-success" @click="toggle()">{{ running ? 'Pause' : 'Start' }}</button>
+      <button class="btn btn-solid theme-success" @click="toggle()">
+        <span v-if="running">Pause</span>
+        <span v-else>Start</span>
+      </button>
       <button class="btn btn-solid theme-secondary" @click="reset()">Reset</button>
     </div>
 
