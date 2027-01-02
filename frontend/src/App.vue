@@ -33,7 +33,7 @@ async function logout () {
   <!-- NEU: Banner. bg-subtle-success = hellgrün, data-bs-theme="light" = im Banner gilt der helle Modus,
        damit Links und Logo dunkel und gut lesbar sind. rounded-4 = runde Ecken,
        p-5 = Innenabstand, mb-9 = Abstand nach unten, shadow-sm = leichter Schatten -->
-  <header class="bg-subtle-success rounded-4 p-5 mb-9 shadow-sm" data-bs-theme="light">
+  <header class="bg-subtle-success rounded-4 p-5 mb-9 shadow-sm">
     <div class="wrapper">
       <!-- großer Titel ist gleichzeitig der Link zur Startseite -->
       <RouterLink to="/"><HelloWorld msg="EVF-Studylife" /></RouterLink>

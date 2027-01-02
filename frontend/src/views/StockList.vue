@@ -76,7 +76,7 @@ onMounted(((async () => {
 
 <style scoped>
 .page {
-  background-color: #121212;
+  background-color:#181818;
   color: #ffffff;
   min-height: 100vh;
   box-sizing: border-box;

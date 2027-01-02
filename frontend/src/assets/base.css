@@ -83,3 +83,24 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Hintergrund der ganzen Seite */
+body {
+  background-color: #181818;
+}
+
+/* Listen, Tabellen und Eingabefelder */
+.card, .list-group-item, .form-control, td, th {
+  background-color: #181818;
+}
+
+/* hervorgehobene Kästen */
+.bg-2 {
+  background-color: #23272a;
+}
+
+/* grüne Knöpfe */
+.btn-solid.theme-success {
+  background-color: #00bd7e;
+  color: #06251a;
+}
